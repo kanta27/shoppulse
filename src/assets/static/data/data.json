@@ -39242,7 +39242,7 @@
   {
    "id": 3,
    "type": "order",
-   "text": "High-value order ORD-49917 (â‚¹3,145) from Jaipur",
+   "text": "High-value order ORD-49917 (₹3,145) from Jaipur",
    "time": "2026-11-30T12:14:00+05:30",
    "read": false,
    "link": "orders.html?q=ORD-49917"

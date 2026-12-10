@@ -243,7 +243,7 @@ const bigOrder = orders.slice(0, 40).reduce((a, b) => (b.total > a.total ? b : a
 const notifications = [
   { id: 1, type: "stock", text: `${low[0].name} is ${low[0].stock === 0 ? "out of stock" : `down to ${low[0].stock} units`}`, time: istIso(END - 3 * 3_600_000), read: false, link: "products.html?stock=low" },
   { id: 2, type: "order", text: `${stuck.length} pending orders are older than 48 hours`, time: istIso(END - 5 * 3_600_000), read: false, link: "orders.html?status=pending" },
-  { id: 3, type: "order", text: `High-value order ${bigOrder.id} (â‚¹${bigOrder.total.toLocaleString("en-IN")}) from ${bigOrder.city}`, time: bigOrder.date, read: false, link: `orders.html?q=${bigOrder.id}` },
+  { id: 3, type: "order", text: `High-value order ${bigOrder.id} (₹${bigOrder.total.toLocaleString("en-IN")}) from ${bigOrder.city}`, time: bigOrder.date, read: false, link: `orders.html?q=${bigOrder.id}` },
   { id: 4, type: "stock", text: `${low.length} products are below their reorder level`, time: istIso(END - 26 * 3_600_000), read: true, link: "products.html?stock=low" },
   { id: 5, type: "report", text: "November revenue report is ready", time: istIso(END - 30 * 3_600_000), read: true, link: "index.html" },
 ]
@@ -270,5 +270,5 @@ console.log(`ShopPulse data written (seed ${SEED})
   orders:     ${orders.length} (${orders.filter((o) => ["pending", "processing"].includes(o.status)).length} open)
   products:   ${products.length} (${low.length} below reorder level)
   customers:  ${activeCustomers.length}
-  revenue 30d â‚¹${cur.revenue.toLocaleString("en-IN")} vs â‚¹${prev.revenue.toLocaleString("en-IN")}
+  revenue 30d ₹${cur.revenue.toLocaleString("en-IN")} vs ₹${prev.revenue.toLocaleString("en-IN")}
   files:      src/assets/static/data/data.json, db.json`)
