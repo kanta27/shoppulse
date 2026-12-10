@@ -1,0 +1,56 @@
+{% set title = 'Customers' %}
+{% set filename = 'customers.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/extensions/simple-datatables/style.css">
+<link rel="stylesheet" href="assets/scss/pages/simple-datatables.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <section class="row">
+        <div class="col-12 col-xl-8">
+            <article class="card">
+                <div class="card-header">
+                    <h2>Top cities by revenue</h2>
+                    <span class="small sp-muted">Last 12 months, net of returns</span>
+                </div>
+                <div class="card-body pt-0" id="city-card" style="min-height:340px">
+                    <div class="placeholder-glow"><span class="placeholder sp-skel-chart" style="height:300px"></span></div>
+                </div>
+            </article>
+        </div>
+        <div class="col-12 col-xl-4">
+            <article class="card">
+                <div class="card-header">
+                    <h2>New vs returning</h2>
+                    <span class="small sp-muted">Active customers</span>
+                </div>
+                <div class="card-body pt-0" id="segment-card" style="min-height:340px">
+                    <div class="placeholder-glow d-flex justify-content-center pt-3"><span class="placeholder rounded-circle" style="width:220px;height:220px"></span></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <article class="card">
+        <div class="card-header">
+            <h2>All customers</h2>
+            <span class="small sp-muted" id="customer-count"></span>
+        </div>
+        <div class="card-body" id="customer-table" style="min-height:420px">
+            <div class="placeholder-glow">
+                {% for i in range(0, 10) %}<p class="mb-3"><span class="placeholder col-12" style="height:1.5rem"></span></p>{% endfor %}
+            </div>
+        </div>
+    </article>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
+<script src="assets/extensions/simple-datatables/umd/simple-datatables.js"></script>
+<script type="module" src="assets/static/js/pages/customers.js"></script>
+{% endblock %}

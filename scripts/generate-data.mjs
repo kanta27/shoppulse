@@ -98,7 +98,7 @@ const firstNames = ["Aisha", "Rohan", "Priya", "Arjun", "Sneha", "Vikram", "Anan
 const lastNames = ["Khan", "Sharma", "Iyer", "Patel", "Reddy", "Singh", "Gupta", "Nair", "Menon", "Das", "Joshi", "Kulkarni", "Banerjee", "Chopra", "Rao", "Mehta", "Bhatt", "Pillai", "Kapoor", "Agarwal", "Desai", "Mukherjee", "Shetty", "Verma", "Ahmed", "Fernandes", "Thakur", "Saxena", "Hegde", "Bose"]
 const cities = [["Mumbai", 18], ["Bengaluru", 17], ["Delhi", 15], ["Hyderabad", 10], ["Pune", 9], ["Chennai", 8], ["Kolkata", 6], ["Ahmedabad", 5], ["Jaipur", 4], ["Kochi", 3], ["Lucknow", 3], ["Chandigarh", 2], ["Indore", 2], ["Guwahati", 1]]
 
-const CUSTOMER_COUNT = 180
+const CUSTOMER_COUNT = 900
 const customers = []
 const usedNames = new Set()
 for (let i = 0; i < CUSTOMER_COUNT; i++) {
@@ -128,6 +128,7 @@ const payments = [["UPI", 52], ["COD", 21], ["Card", 18], ["Netbanking", 6], ["W
 
 const orders = []
 let oid = 48100
+let nextNew = 0
 for (let day = 0; day < 365; day++) {
   const dayStart = START + day * DAY
   const month = istMonth(dayStart).slice(5)
@@ -138,7 +139,10 @@ for (let day = 0; day < 365; day++) {
 
   for (let n = 0; n < count; n++) {
     const placed = dayStart + int(7, 23) * 3_600_000 + int(0, 59) * 60_000 - IST
-    const customer = weighted(customers.map((c) => [c, c.loyalty]))
+    // about half of all orders come from first-time buyers; the rest are repeat orders,
+    // weighted towards loyal customers
+    const firstTimer = nextNew < customers.length && (nextNew === 0 || rand() < 0.48)
+    const customer = firstTimer ? customers[nextNew++] : weighted(customers.slice(0, nextNew).map((c) => [c, c.loyalty]))
     const lineCount = weighted([[1, 52], [2, 32], [3, 12], [4, 4]])
     const items = []
     for (let l = 0; l < lineCount; l++) {
@@ -186,10 +190,8 @@ for (const o of [...orders].reverse()) {
   if (o.status !== "returned") for (const it of o.items) productIndex[it.productId].sold += it.qty
 }
 const activeCustomers = customers.filter((c) => c.orders > 0)
-const newCutoff = istDate(END - 90 * DAY)
 for (const c of activeCustomers) {
   c.segment = c.orders > 1 ? "returning" : "new"
-  if (c.firstOrder >= newCutoff && c.orders <= 2) c.segment = "new"
   delete c.loyalty
 }
 
