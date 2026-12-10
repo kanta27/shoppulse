@@ -36,7 +36,7 @@ function renderSegments(d) {
     chart: { type: "donut", height: 290 },
     series: [d.segments.returning, d.segments.new],
     labels: ["Returning", "New"],
-    colors: [c.primary, c.warning],
+    colors: [c.series[0], c.series[3]],
     stroke: { width: 3, colors: [c.card] },
     legend: { position: "bottom" },
     plotOptions: {

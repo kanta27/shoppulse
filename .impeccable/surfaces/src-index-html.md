@@ -20,6 +20,6 @@ STORY: Manager sees revenue/orders/AOV/returns with deltas, scans the trend and 
 
 FIRST VIEWPORT: Topbar (page title, search, theme, notifications, avatar). Greeting row with data date and 7D/30D/90D/12M segmented control right. Four KPI cards in one row at lg, value large, delta pill, sparkline. Below: revenue trend (8 col) beside a needs-attention panel (stuck orders + low stock counts) at xl.
 
-FORM: Operate dashboard, top bar + side nav. seed: none (pinned) — "Primary #4F46E5 (indigo)… Keep the Nunito font… Card radius is 12px" (docs/PLAN.md).
+FORM: Operate dashboard, top bar + side nav. seed: none (pinned) — "Primary #4F46E5 (indigo)… Keep the Nunito font… Card radius is 12px" and, for the first surface, change-plan step 9: "4 KPI cards with…" sparklines and deltas, a revenue trend, category split, top products, low stock and recent orders (docs/PLAN.md).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

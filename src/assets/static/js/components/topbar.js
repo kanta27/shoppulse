@@ -85,12 +85,13 @@ async function init() {
       renderNotifications(notifications, now)
     })
 
-    if (sourceLabel) sourceLabel.textContent = CONFIG.source === "api" ? "Mock API (json-server)" : "Static data.json"
-    if (sourceDate) sourceDate.textContent = `Data up to ${formatDate(meta.generatedAt)}`
+    // Plain words for the ops manager; the technical source name lives on Settings
+    if (sourceLabel) sourceLabel.textContent = CONFIG.source === "api" ? "Live sample data" : "Sample data"
+    if (sourceDate) sourceDate.textContent = `As of ${formatDate(meta.generatedAt)}`
     dot?.classList.toggle("is-api", CONFIG.source === "api")
   } catch (error) {
     if (sourceLabel) sourceLabel.textContent = "Data unavailable"
-    if (sourceDate) sourceDate.textContent = CONFIG.source === "api" ? `Is json-server running at ${CONFIG.baseUrl}?` : "Check data.json"
+    if (sourceDate) sourceDate.textContent = CONFIG.source === "api" ? `Is the mock API running at ${CONFIG.baseUrl}?` : "Reload the page or check Settings"
     dot?.classList.add("is-error")
     const list = document.querySelector("[data-notif-list]")
     if (list) list.innerHTML = `<li class="px-3 py-3 small text-muted">Notifications couldn't load.</li>`

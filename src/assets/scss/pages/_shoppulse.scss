@@ -29,8 +29,11 @@ body {
   --sp-muted: #{$text-muted};
   --sp-line: #{$sp-line};
   --sp-card: #{$card-bg};
-  --sp-chart-5: #{if($dark-mode, #F0ABFC, #C026D3)};
-  --sp-chart-6: #{if($dark-mode, #5EEAD4, #0D9488)};
+  // Categorical series: no status hues (amber/green/red), so a category never reads as a status
+  --sp-chart-3: #{if($dark-mode, #F0ABFC, #C026D3)};
+  --sp-chart-4: #{if($dark-mode, #5EEAD4, #0D9488)};
+  --sp-chart-5: #{if($dark-mode, #94A3B8, #64748B)};
+  --sp-chart-6: #{if($dark-mode, #C7D2FE, #A5B4FC)};
   font-variant-numeric: tabular-nums;
 }
 
@@ -361,7 +364,7 @@ a { text-underline-offset: .2em; }
     border-radius: $sp-radius-sm;
     display: grid;
     place-items: center;
-    i { font-size: 1.05rem; height: auto; width: auto; color: #fff; }
+    i { font-size: 1.05rem; height: auto; width: auto; color: $primary; }
   }
   .sp-kpi__label { margin: 0; font-weight: 700; color: $text-muted; font-size: .9rem; }
   .sp-kpi__value {
@@ -375,12 +378,8 @@ a { text-underline-offset: .2em; }
   .sp-kpi__foot { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .375rem; font-size: .8rem; }
   .sp-kpi__spark { margin: auto -.5rem 0; min-height: 48px; }
 }
-.stats-icon {
-  &.indigo { background-color: $primary; }
-  &.green { background-color: $success; }
-  &.amber { background-color: if($dark-mode, $warning, #D97706); }
-  &.sky { background-color: if($dark-mode, $info, #0284C7); }
-}
+// One quiet tile for every KPI: colour is kept for the delta, where it means something
+.sp-kpi .stats-icon { background-color: rgba($primary, if($dark-mode, .16, .1)); }
 .sp-delta {
   display: inline-flex;
   align-items: center;
@@ -530,7 +529,10 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
     font-weight: 800;
     color: $sp-ink;
     text-align: right;
+    &.is-urgent { color: if($dark-mode, #FCA5A5, #B91C1C); }
+    &.is-warn { color: if($dark-mode, #FCD34D, #B45309); }
   }
+  .sp-attention__foot { padding-top: .75rem; a { font-weight: 700; } }
 }
 
 // ---------------------------------------------------------------- Products
@@ -827,3 +829,25 @@ span.sp-thumb:not(.placeholder) {
   .sp-topbar__title { flex-shrink: 0; }
   .sp-search { min-width: 0; }
 }
+// Cards that share a row end on the same line (Mazer cards carry a 1.5rem bottom margin)
+.sp-fill { height: calc(100% - 1.5rem); }
+
+// In-page banner that uses the same amber tokens as the Pending pill
+.sp-banner {
+  margin-bottom: 1.5rem;
+  padding: .75rem 1rem;
+  border-radius: $card-border-radius;
+  &.is-warn {
+    background: if($dark-mode, rgba(#FBBF24, .14), #FEF3C7);
+    color: if($dark-mode, #FCD34D, #92400E);
+    strong { color: inherit; }
+  }
+  .sp-banner__btn {
+    font-weight: 700;
+    color: inherit;
+    border: 1px solid currentColor;
+    background: transparent;
+    &:hover, &:focus-visible { background: rgba(#92400E, .1); color: inherit; }
+  }
+}
+.sp-banner > .bi { width: auto; height: auto; line-height: 1; }

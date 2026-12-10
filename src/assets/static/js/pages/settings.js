@@ -99,6 +99,16 @@ const apiStatus = $("#api-status")
 apiUrl.value = CONFIG.baseUrl
 checkRadio("source", CONFIG.source)
 
+// The URL and connection test only matter for the mock API
+function syncApiFields() {
+  const api = document.querySelector('input[name="source"]:checked')?.value === "api"
+  apiUrl.disabled = !api
+  $("#api-test").disabled = !api
+  if (!api) apiStatus.textContent = ""
+}
+document.querySelectorAll('input[name="source"]').forEach((input) => input.addEventListener("change", syncApiFields))
+syncApiFields()
+
 function showApiStatus(result) {
   apiStatus.className = `small mt-2 mb-0 ${result.ok ? "text-success" : "text-danger"}`
   apiStatus.innerHTML = result.ok

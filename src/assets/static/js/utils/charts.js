@@ -20,7 +20,7 @@ export function themeColors() {
     muted: v("--sp-muted"),
     line: v("--sp-line"),
     card: v("--sp-card"),
-    series: [v("--sp-primary"), v("--sp-info"), v("--sp-warning"), v("--sp-success"), v("--sp-chart-5"), v("--sp-chart-6")],
+    series: [v("--sp-primary"), v("--sp-info"), v("--sp-chart-3"), v("--sp-chart-4"), v("--sp-chart-5"), v("--sp-chart-6")],
   }
 }
 

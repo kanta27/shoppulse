@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/layouts/master.html"
+        ],
+        "createdAt": "2026-12-10T20:30:15.972Z",
+        "reason": "Claude, measured in browser: detector cannot resolve compiled SCSS; rendered sizes body 16, topbar h1 20, greeting 25.6, KPI 29.6 (1.25x steps)"
+      }
+    ]
+  }
+}

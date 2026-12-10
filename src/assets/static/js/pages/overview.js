@@ -8,11 +8,11 @@ const PERIOD_KEY = "sp-period"
 const $ = (sel) => document.querySelector(sel)
 
 const KPI_META = {
-  revenue: { label: "Revenue", icon: "currency-rupee", tone: "indigo", format: (v) => formatINR(v), hint: "Net of returns" },
-  orders: { label: "Orders", icon: "bag-check-fill", tone: "sky", format: formatNumber, hint: "All statuses" },
-  aov: { label: "Avg. order value", icon: "receipt-cutoff", tone: "green", format: (v) => formatINR(v, { compact: false }), hint: "Revenue ÷ kept orders" },
+  revenue: { label: "Revenue", icon: "currency-rupee", format: (v) => formatINR(v), hint: "Net of returns" },
+  orders: { label: "Orders", icon: "bag-check-fill", format: formatNumber, hint: "All statuses" },
+  aov: { label: "Avg. order value", icon: "receipt-cutoff", format: (v) => formatINR(v, { compact: false }), hint: "Revenue ÷ kept orders" },
   // a lower return rate is good, so its colours are reversed
-  returnRate: { label: "Return rate", icon: "arrow-return-left", tone: "amber", format: (v) => formatPct(v), hint: "Share of orders returned", lowerIsBetter: true },
+  returnRate: { label: "Return rate", icon: "arrow-return-left", format: (v) => formatPct(v), hint: "Share of orders returned", lowerIsBetter: true },
 }
 
 function initialPeriod() {
@@ -33,6 +33,7 @@ function renderGreeting(o) {
      <p class="sp-muted">${esc(o.periodLabel)} to ${formatDate(o.meta.generatedAt)}, compared with the ${o.periodLabel.toLowerCase().replace("last ", "previous ")}.</p>`
   )
   document.querySelectorAll("[data-period-label]").forEach((el) => (el.textContent = o.periodLabel))
+  document.querySelectorAll("[data-as-of]").forEach((el) => (el.textContent = `As of ${formatDate(o.meta.generatedAt, "D MMM")}`))
 }
 
 function renderKpi(key, o) {
@@ -48,7 +49,7 @@ function renderKpi(key, o) {
     fill(
       el,
       `<div class="sp-kpi__head">
-         <span class="stats-icon ${meta.tone}"><i class="bi bi-${meta.icon}" aria-hidden="true"></i></span>
+         <span class="stats-icon"><i class="bi bi-${meta.icon}" aria-hidden="true"></i></span>
          <h2 class="sp-kpi__label">${meta.label}<span class="visually-hidden"> (${esc(meta.hint)})</span></h2>
        </div>
        <p class="sp-kpi__value">${meta.format(k.value)}</p>
@@ -110,17 +111,16 @@ function renderTrend(o) {
 function renderAttention(o) {
   const a = o.attention
   const rows = [
-    { count: a.stuck, label: "Orders stuck for 48h+", note: "Pending or processing, placed over two days ago", href: "orders.html?status=pending", tone: a.stuck ? "is-returned" : "is-delivered" },
-    { count: a.pending, label: "Pending orders", note: `${formatNumber(a.processing)} more are being packed`, href: "orders.html?status=pending", tone: "is-pending" },
-    { count: a.lowStock, label: "Products below reorder level", note: a.outOfStock ? `${a.outOfStock} already out of stock` : "None out of stock", href: "products.html?stock=low", tone: "is-pending" },
-    { count: a.returnedInPeriod, label: "Returns this period", note: o.periodLabel, href: "orders.html?status=returned", tone: "is-processing" },
+    { count: a.stuck, label: "Orders stuck 48h+", note: "Pending or processing for over two days", href: "orders.html?status=stuck", tone: a.stuck ? "is-urgent" : "" },
+    { count: a.lowStock, label: "Below reorder level", note: a.outOfStock ? `${a.outOfStock} already out of stock` : "None out of stock", href: "products.html?stock=low", tone: a.outOfStock ? "is-urgent" : a.lowStock ? "is-warn" : "" },
+    { count: a.pending, label: "Pending orders", note: `${formatNumber(a.processing)} more are being packed`, href: "orders.html?status=pending", tone: "" },
   ]
   fill(
     $("#attention-card"),
     rows
       .map(
         (r) => `<a class="sp-attention__row" href="${r.href}">
-          <span class="sp-attention__count">${formatNumber(r.count)}</span>
+          <span class="sp-attention__count ${r.tone}">${formatNumber(r.count)}</span>
           <span class="flex-grow-1">
             <span class="d-block fw-bold sp-ink">${r.label}</span>
             <span class="small sp-muted">${esc(r.note)}</span>
@@ -128,7 +128,10 @@ function renderAttention(o) {
           <i class="bi bi-chevron-right sp-muted" aria-hidden="true"></i>
         </a>`
       )
-      .join("")
+      .join("") +
+      `<p class="sp-attention__foot small sp-muted mb-0">
+         <a href="orders.html?status=returned">${formatNumber(a.returnedInPeriod)} returns</a> in the ${esc(o.periodLabel.toLowerCase())}
+       </p>`
   )
 }
 

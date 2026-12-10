@@ -39,10 +39,10 @@ function renderAlert() {
   if (!low.length) return fill($("#stock-alert"), "")
   fill(
     $("#stock-alert"),
-    `<div class="alert alert-light-warning d-flex flex-wrap align-items-center gap-2 border-0" role="status">
+    `<div class="sp-banner is-warn d-flex flex-wrap align-items-center gap-2" role="status">
        <i class="bi bi-exclamation-triangle-fill fs-5" aria-hidden="true"></i>
        <span class="flex-grow-1"><strong>${low.length} products are below their reorder level</strong>${out ? `, ${out} out of stock` : ""}. Restock before the weekend rush.</span>
-       ${state.stock === "low" ? "" : `<button type="button" class="btn btn-sm btn-warning fw-bold" data-show-low>Show them</button>`}
+       ${state.stock === "low" ? "" : `<button type="button" class="btn btn-sm sp-banner__btn" data-show-low>Show them</button>`}
      </div>`
   )
   $("#stock-alert [data-show-low]")?.addEventListener("click", () => {

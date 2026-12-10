@@ -21,7 +21,7 @@ An operations dashboard for a fictional Indian D2C beauty and wellness brand, bu
 | Page | What it shows | Bound to |
 | --- | --- | --- |
 | **Overview** | Greeting, 4 KPI cards with sparklines and change vs the previous period, revenue and orders trend, a "needs attention" list, sales by category, top products, low stock, recent orders. A 7D / 30D / 90D / 12M switch recalculates everything. | `orders`, `products`, `categories`, `customers` |
-| **Orders** | 1,818 orders in a sortable, paginated table. Search, status and date-range filters (kept in the URL), a summary strip, CSV export, and a detail drawer with a status timeline where you can mark an order shipped or delivered. | `orders`, `customers`, `products` |
+| **Orders** | 1,818 orders in a sortable, paginated table. Search, status and date-range filters (kept in the URL), a "Stuck 48h+" view of open orders older than two days, a summary strip, CSV export, and a detail drawer with a status timeline where you can mark an order shipped or delivered. | `orders`, `customers`, `products` |
 | **Products** | Grid or list of 40 products with search, category pills, a stock filter, sort, and In stock / Low / Out badges. A banner links to the products below their reorder level. | `products`, `categories` |
 | **Customers** | Top cities by revenue, new vs returning split, and a searchable table of 900 customers with lifetime value. | `customers` |
 | **Settings** | Profile form with Parsley validation, theme (light / dark / system), full or compact rupee amounts (₹1,24,500 or ₹1.2L), data source switch with a connection test, and a reset for local demo changes. | `user`, browser storage |
@@ -33,7 +33,7 @@ The top bar is shared by every page:
 - notifications with an unread count
 - a user menu
 
-The sidebar shows live counts of open orders and low-stock products, and a card naming the current data source.
+The sidebar shows live counts of open orders and low-stock products, and a card showing how current the data is. The technical source name lives on Settings.
 
 ## What I changed from Mazer
 
@@ -135,7 +135,7 @@ export async function getData({ force = false } = {}) {
 - **One source switch.** `CONFIG.source` is `"json"` or `"api"`. It can be changed in `config.js` or at runtime from Settings, which saves it in `localStorage`.
 - **Writes.** Changing an order status or the profile sends a `PATCH` to json-server in API mode. In JSON mode the change is kept in `localStorage` and applied over the file on every load, so it survives navigation. Settings → *Reset demo data* clears it.
 - **Three states everywhere.** `withStates(el, task)` in `utils/ui.js` shows the skeleton, then the content, an empty state with a way out (for example *Reset filters*), or an error with *Retry*. On the Overview a failed load is reported once at the top instead of in every card.
-- **Shareable views.** Filters, the period and order searches live in the URL, for example `orders.html?status=pending` or `products.html?stock=low`. Notifications and the attention list link straight to the filtered view.
+- **Shareable views.** Filters, the period and order searches live in the URL, for example `orders.html?status=stuck` or `products.html?stock=low`. Notifications and the attention list link straight to the filtered view.
 
 ### Try the UX states
 

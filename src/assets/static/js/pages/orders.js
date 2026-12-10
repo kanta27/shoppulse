@@ -9,7 +9,8 @@ const params = new URLSearchParams(location.search)
 
 const state = {
   q: params.get("q") || "",
-  status: STATUS[params.get("status")] ? params.get("status") : "all",
+  // "stuck" is a view, not a status: open orders placed more than 48h before the data date
+  status: STATUS[params.get("status")] || params.get("status") === "stuck" ? params.get("status") : "all",
   from: null,
   to: null,
 }
@@ -22,8 +23,10 @@ let lastRow = null
 function applyFilters() {
   const q = state.q.trim().toLowerCase()
   filtered = all.orders.filter((o) => {
-    if (state.status !== "all" && o.status !== state.status) return false
     const t = Date.parse(o.date)
+    if (state.status === "stuck") {
+      if (!(o.status === "pending" || o.status === "processing") || all.end - t <= 2 * 86_400_000) return false
+    } else if (state.status !== "all" && o.status !== state.status) return false
     if (state.from && t < state.from) return false
     if (state.to && t > state.to) return false
     if (q && ![o.id, o.customerName, o.city, o.payment].some((v) => v.toLowerCase().includes(q))) return false

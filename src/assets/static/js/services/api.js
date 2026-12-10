@@ -117,7 +117,8 @@ function buckets(period, end) {
   const count = Math.ceil(days / size)
   for (let i = count - 1; i >= 0; i--) {
     const to = end + 1 - i * size * DAY
-    out.push({ from: to - size * DAY, to, date: to - size * DAY })
+    // buckets run from 23:59:59.001 the day before; label them with the day they cover
+    out.push({ from: to - size * DAY, to, date: to - size * DAY + 1000 })
   }
   return out
 }
