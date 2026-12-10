@@ -2,6 +2,22 @@
 
 $dark-mode: true;
 
+// ShopPulse dark brand colours: lighter tints so text and charts keep 4.5:1 on dark surfaces
+$primary:   #818CF8;
+$success:   #4ADE80;
+$warning:   #FBBF24;
+$danger:    #F87171;
+$info:      #38BDF8;
+$theme-colors: map-merge($theme-colors, (
+  "primary": $primary,
+  "success": $success,
+  "info":    $info,
+  "warning": $warning,
+  "danger":  $danger,
+));
+$theme-colors-rgb: map-loop($theme-colors, to-rgb, "$value");
+$component-active-bg: $primary;
+
 $theme-colors-light: (
   'primary': tint-color($primary, 25%),
   'secondary': tint-color($secondary, 25%),
@@ -15,7 +31,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #4F46E5
     ),
     secondary: (
         text-color: #383d41,
@@ -23,15 +39,15 @@ $alert-colors: (
     ),
     success: (
         text-color: #fff,
-        background-color: #198754
+        background-color: #15803D
     ),
     warning: (
         text-color: #3f3a26,
-        background-color: #eaca4a,
+        background-color: #FBBF24,
     ),
     danger: (
         text-color: #fff,
-        background-color: #f3616d,
+        background-color: #B91C1C,
     ),
     dark: (
         text-color: #fff,
@@ -43,7 +59,7 @@ $alert-colors: (
     ),
     info: (
         text-color: #fff,
-        background-color: #56b6f7,
+        background-color: #0369A1,
     ),
 );
 
@@ -110,22 +126,22 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 // scss-docs-end sass-dark-mode-vars
 
 
-$sidebar-bg:                #1e1e2d;
+$sidebar-bg:                #191A2B;
 $sidebar-link-color:        #9899ac;
-$sidebar-link-hover-bg:         #282839;
+$sidebar-link-hover-bg:         #25264A;
 $sidebar-link-hover-color:      #fff;
 $sidebar-submenu-color:         $sidebar-link-color;
 $sidebar-submenu-hover-color:   $white;
 
-$card-box-shadow:                   -8px 12px 18px 0 rgba(25,42,70,.13);
+$card-box-shadow:                   0 1px 2px rgba(0,0,0,.3), 0 8px 20px -6px rgba(0,0,0,.45);
 
 // Body
-$body-bg:                   #151521;
+$body-bg:                   #11121F;
 $body-color:                #c2c2d9;
 
 // Pages
-$page-auth-bg:          #151521;
-$page-auth-right-bg:    linear-gradient(90deg, #151521, #151521) !default;
+$page-auth-bg:          #11121F;
+$page-auth-right-bg:    linear-gradient(90deg, #11121F, #11121F) !default;
 $page-error-bg:         $body-bg;
 
 
@@ -137,7 +153,7 @@ $component-active-color:      #9899ac;
 $component-active-bg:         $primary;
 
 $headings-color:              #fff;
-$text-muted:                  #7c8db5;
+$text-muted:                  #9CA3C0;
 $mark-bg:                     #fcf8e3;
 
 $table-color:                 $body-color;
@@ -235,12 +251,12 @@ $pagination-disabled-color:         $gray-600;
 $pagination-disabled-bg:            $black;
 $pagination-disabled-border-color:  $black;
 $pagination-active-color:           $component-active-color !default;
-$pagination-active-bg:              #3699FF !default;
-$pagination-active-border-color:    #3699FF !default;
+$pagination-active-bg:              $primary !default;
+$pagination-active-border-color:    $primary !default;
 
 $card-border-color:                 rgba($black, .125);
-$card-bg:                           #1e1e2d;
-$card-cap-bg:                       #1e1e2d;
+$card-bg:                           #191A2B;
+$card-cap-bg:                       #191A2B;
 
 $accordion-color:                         $body-color;
 $accordion-bg:                            transparent;
@@ -268,11 +284,11 @@ $progress-bar-bg:                   $primary;
 
 $list-group-color:                  #afb0be !default;
 $list-group-action-hover-color:     $list-group-color;
-$list-group-bg:                     #151521;
+$list-group-bg:                     #191A2B;
 $list-group-hover-bg:               #101113;
 $list-group-border-color:           rgba($black, .125);
 $list-group-active-color:           $white;
-$list-group-active-bg:              #435ebe;
+$list-group-active-bg:              #4F46E5;
 $list-group-active-border-color:    $list-group-active-bg;
 $list-group-disabled-color:         $black;
 $list-group-action-color:           $gray-700;
@@ -328,5 +344,5 @@ $choices-highlight-bg:      lighten($card-bg, 5%);
 // Sweetalert
 $swal-popup-bg:                 $sidebar-bg;
 $swal-popup-color:              $white;
-$swal-confirm-button-bg:        #3699ff;
-$swal-confirm-button-bg-hover:  #187de4;
+$swal-confirm-button-bg:        #4F46E5;
+$swal-confirm-button-bg-hover:  #4338CA;

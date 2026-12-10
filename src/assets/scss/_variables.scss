@@ -16,7 +16,7 @@ $dark-mode: false !default;
 @import "~bootstrap/scss/functions";
 
 $theme-colors-light: (
-  'primary': #ebf3ff,
+  'primary': #eef0fd,
   'secondary': #E6EAEE,
   'success': #D2FFE8 ,
   'danger': #FFDEDE,
@@ -28,7 +28,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #4F46E5
     ),
     secondary: (
         text-color: #383d41,
@@ -36,15 +36,15 @@ $alert-colors: (
     ),
     success: (
         text-color: #fff,
-        background-color: #28ab55
+        background-color: #16A34A
     ),
     warning: (
         text-color: #3f3a26,
-        background-color: #eaca4a,
+        background-color: #F59E0B,
     ),
     danger: (
         text-color: #fff,
-        background-color: #f3616d,
+        background-color: #DC2626,
     ),
     dark: (
         text-color: #fff,
@@ -56,7 +56,7 @@ $alert-colors: (
     ),
     info: (
         text-color: #fff,
-        background-color: #56b6f7,
+        background-color: #0EA5E9,
     ),
 ) !default;
 
@@ -95,8 +95,8 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #f2f7ff !default;
-$body-color: #607080 !default;
+$body-bg: #F5F6FB !default;
+$body-color: #4B5468 !default;
 $body-text-align: null !default;
 
 // Bootstrap Variables
@@ -128,16 +128,16 @@ $grays: (
 ) !default;
 // fusv-enable
 
-$blue:    #435ebe !default;
-$indigo:  #6610f2 !default;
+$blue:    #4F46E5 !default; // ShopPulse indigo (was Mazer #435ebe)
+$indigo:  #4F46E5 !default;
 $purple:  #6f42c1 !default;
 $pink:    #d63384 !default;
-$red:     #dc3545 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ffc107 !default;
-$green:   #198754 !default;
+$red:     #DC2626 !default;
+$orange:  #EA580C !default;
+$yellow:  #F59E0B !default;
+$green:   #16A34A !default;
 $teal:    #20c997 !default;
-$cyan:    #0dcaf0 !default;
+$cyan:    #0EA5E9 !default;
 
 // scss-docs-start colors-map
 $colors: (
@@ -170,16 +170,16 @@ $dark:          $body-bg;
 // Mazer Variables
 
 $sidebar-bg: #fff !default;
-$sidebar-link-color: #25396f !default;
-$sidebar-link-hover-bg:         rgb(240, 241, 245) !default;
-$sidebar-link-hover-color:      #25396f !default;
+$sidebar-link-color: #312E5A !default;
+$sidebar-link-hover-bg:         #EEF0FD !default;
+$sidebar-link-hover-color:      #312E5A !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
 
 // Pages
 $page-auth-bg:   $white !default;
-$page-auth-right-bg:   linear-gradient(90deg, #2d499d,#3f5491) !default;
-$page-error-bg:  #ebf3ff !default;
+$page-auth-right-bg:   linear-gradient(90deg, #3730A3, #4F46E5) !default;
+$page-error-bg:  #EEF0FD !default;
 
 // Divider
 $divider-bg:    #DFE3E7 !default;
@@ -189,7 +189,7 @@ $divider-text-bg: $white !default;
 $swal-popup-bg:                 $sidebar-bg;
 $swal-popup-color:              inherit;
 $swal-confirm-button-bg:        $primary;
-$swal-confirm-button-bg-hover:  #187de4;
+$swal-confirm-button-bg-hover:  #4338CA;
 
 // Layout Horizontal
 $horizontal-header-bg: $white !default;
@@ -197,7 +197,7 @@ $horizontal-navbar-bg: $primary !default;
 $horizontal-submenu-bg: $white !default;
 $horizontal-submenu-link-color: $gray-600 !default;
 $horizontal-submenu-link-hover-bg: #1b1b28 !default;
-$horizontal-submenu-link-hover-color: #187de4 !default;
+$horizontal-submenu-link-hover-color: #4338CA !default;
 $horizontal-submenu-shadow-color: rgba(100,100,100,.1);
 
 // scss-docs-start theme-colors-map
@@ -643,7 +643,7 @@ $headings-font-family:        null !default;
 $headings-font-style:         null !default;
 $headings-font-weight:        700 !default;
 $headings-line-height:        1.2 !default;
-$headings-color:              #25396f !default;
+$headings-color:              #1E1B3A !default;
 
 // scss-docs-start display-headings
 $display-font-sizes: (
@@ -668,7 +668,7 @@ $small-font-size:             .875em !default;
 
 $sub-sup-font-size:           .75em !default;
 
-$text-muted:                  #7c8db5 !default;
+$text-muted:                  #5B6478 !default; // 5.9:1 on white (Mazer's #7c8db5 was 3.3:1)
 
 $initialism-font-size:        $small-font-size !default;
 
@@ -1262,7 +1262,7 @@ $card-title-spacer-y:               math.div($spacer, 2) !default;
 $card-title-color:                  null !default;
 $card-subtitle-color:               null !default;
 $card-border-width:                 $border-width !default;
-$card-border-radius:                .7rem !default;
+$card-border-radius:                12px !default;
 $card-border-color:                 rgba($black, .125) !default;
 $card-inner-border-radius:          subtract($card-border-radius, $card-border-width) !default;
 $card-cap-padding-y:                1.5rem !default;
@@ -1272,7 +1272,7 @@ $card-cap-color:                    null !default;
 $card-height:                       null !default;
 $card-color:                        null !default;
 $card-bg:                           $white !default;
-$card-box-shadow:                   -8px 12px 18px 0 rgba(25,42,70,.13) !default;
+$card-box-shadow:                   0 1px 2px rgba(30,27,75,.04), 0 6px 16px -4px rgba(30,27,75,.08) !default;
 $card-title-font-size:              1.2rem !default;
 $card-img-overlay-padding:          $spacer !default;
 

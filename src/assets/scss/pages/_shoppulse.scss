@@ -1,0 +1,653 @@
+// ShopPulse component layer.
+// Imported at the end of _mazer.scss, so it compiles twice: once with the light variables
+// (app.scss) and once inside html[data-bs-theme="dark"] with the dark variables (app-dark.scss).
+// Only Sass theme variables are used here; no colour is hard-coded per theme except the status pills.
+
+$sp-radius: 12px;
+$sp-radius-sm: 8px;
+$sp-ink: $headings-color;
+$sp-line: if($dark-mode, rgba(255, 255, 255, .08), #E6E8F2);
+$sp-surface-2: if($dark-mode, #202238, #F0F1F8);
+$sp-ease: cubic-bezier(.22, 1, .36, 1);
+
+$sp-status: (
+  pending:    (if($dark-mode, rgba(#FBBF24, .16), #FEF3C7), if($dark-mode, #FCD34D, #92400E), if($dark-mode, #FBBF24, #D97706)),
+  processing: (if($dark-mode, rgba(#38BDF8, .16), #E0F2FE), if($dark-mode, #7DD3FC, #075985), if($dark-mode, #38BDF8, #0284C7)),
+  shipped:    (if($dark-mode, rgba(#818CF8, .18), #EEF0FD), if($dark-mode, #C7D2FE, #3730A3), if($dark-mode, #818CF8, #4F46E5)),
+  delivered:  (if($dark-mode, rgba(#4ADE80, .15), #DCFCE7), if($dark-mode, #86EFAC, #166534), if($dark-mode, #4ADE80, #16A34A)),
+  returned:   (if($dark-mode, rgba(#F87171, .16), #FEE2E2), if($dark-mode, #FCA5A5, #991B1B), if($dark-mode, #F87171, #DC2626)),
+);
+
+// Tokens the JS chart helper reads (utils/charts.js → themeColors())
+body {
+  --sp-primary: #{$primary};
+  --sp-success: #{$success};
+  --sp-warning: #{$warning};
+  --sp-danger: #{$danger};
+  --sp-info: #{$info};
+  --sp-ink: #{$sp-ink};
+  --sp-muted: #{$text-muted};
+  --sp-line: #{$sp-line};
+  --sp-card: #{$card-bg};
+  --sp-chart-5: #{if($dark-mode, #F0ABFC, #C026D3)};
+  --sp-chart-6: #{if($dark-mode, #5EEAD4, #0D9488)};
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba($primary, .25);
+  color: $sp-ink;
+}
+
+// Browser surfaces
+* {
+  scrollbar-color: rgba($text-muted, .45) transparent;
+  scrollbar-width: thin;
+}
+:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+.btn:focus-visible, .form-control:focus-visible, .form-select:focus-visible {
+  outline: none;
+}
+a { text-underline-offset: .2em; }
+
+.sp-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 1080;
+  padding: .5rem .875rem;
+  border-radius: $sp-radius-sm;
+  background: $primary;
+  color: #fff;
+  font-weight: 700;
+  transition: top .15s $sp-ease;
+  &:focus { top: 1rem; color: #fff; }
+}
+#main-content:focus { outline: none; }
+
+// ---------------------------------------------------------------- Sidebar
+.sidebar-wrapper {
+  border-right: 1px solid $sp-line;
+
+  .sidebar-header { padding: 1.5rem 1.75rem 1rem; }
+
+  .menu {
+    margin-top: .5rem;
+    padding: 0 1rem;
+
+    .sidebar-title {
+      margin: 1.25rem .75rem .5rem;
+      font-size: .75rem;
+      letter-spacing: .02em;
+      color: $text-muted;
+    }
+    .sidebar-link {
+      padding: .65rem .9rem;
+      border-radius: $sp-radius-sm;
+      font-weight: 600;
+      transition: background-color .15s ease, color .15s ease;
+      i { color: $text-muted; transition: color .15s ease; }
+    }
+    .sidebar-item.active > .sidebar-link {
+      background-color: $primary;
+      color: if($dark-mode, #11121F, #fff);
+      i, span { color: inherit; }
+      .sp-nav-count { background: rgba(#fff, if($dark-mode, .55, .22)); color: inherit; }
+    }
+  }
+}
+.sp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  img { height: 32px !important; width: 32px; }
+  span {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: $sp-ink;
+  }
+}
+.sp-nav-count {
+  min-width: 1.5rem;
+  padding: .2rem .45rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  background: rgba($primary, .12);
+  color: $primary;
+  &.sp-nav-count--warn { background: rgba($warning, .18); color: if($dark-mode, #FCD34D, #92400E); }
+}
+.sp-source-card {
+  padding: .875rem 1rem;
+  border-radius: $sp-radius-sm;
+  background: $sp-surface-2;
+}
+.sp-dot {
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: $success;
+  flex: none;
+  &.is-api { background: $info; }
+  &.is-error { background: $danger; }
+}
+
+// ---------------------------------------------------------------- Topbar
+#main { padding-top: 0; }
+.sp-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 -2rem 1.5rem;
+  padding: .875rem 2rem;
+  background: rgba($body-bg, .86);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid $sp-line;
+
+  .burger-btn { color: $sp-ink; line-height: 1; }
+
+  @media (max-width: 767.98px) {
+    margin: 0 -1rem 1rem;
+    padding: .625rem 1rem;
+  }
+}
+.sp-topbar__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $sp-ink;
+  white-space: nowrap;
+}
+.sp-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  margin-left: auto;
+}
+.sp-search {
+  position: relative;
+  align-items: center;
+  flex: 0 1 26rem;
+  margin-left: auto;
+
+  > .bi-search {
+    position: absolute;
+    left: .875rem;
+    color: $text-muted;
+    pointer-events: none;
+  }
+  .form-control {
+    padding-left: 2.4rem;
+    padding-right: 2.25rem;
+    border-radius: 999px;
+    background-color: $card-bg;
+    border-color: $sp-line;
+    height: 2.5rem;
+  }
+  kbd {
+    position: absolute;
+    right: .75rem;
+    padding: .05rem .4rem;
+    font-size: .75rem;
+    background: $sp-surface-2;
+    color: $text-muted;
+    border: 1px solid $sp-line;
+  }
+  & + .sp-topbar__actions { margin-left: .5rem; }
+}
+.sp-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: $sp-ink;
+  font-size: 1.125rem;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+  &:hover, &[aria-expanded="true"] { background: $card-bg; border-color: $sp-line; color: $sp-ink; }
+}
+.sp-notif-dot {
+  position: absolute;
+  top: .3rem;
+  right: .25rem;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 .25rem;
+  border-radius: 999px;
+  background: $danger;
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 800;
+  line-height: 1.05rem;
+  border: 2px solid $body-bg;
+  box-sizing: content-box;
+}
+.sp-notif-menu {
+  width: min(22rem, calc(100vw - 2rem));
+  padding: .25rem 0 .5rem;
+  border-radius: $sp-radius;
+  border: 1px solid $sp-line;
+  box-shadow: $card-box-shadow;
+  background: $card-bg;
+
+  .sp-notif {
+    display: flex;
+    gap: .75rem;
+    padding: .625rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    &:hover { background: $sp-surface-2; }
+    &.is-unread .sp-notif__text { color: $sp-ink; font-weight: 700; }
+  }
+  .sp-notif__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: $sp-radius-sm;
+    background: $sp-surface-2;
+    color: $primary;
+  }
+}
+.sp-user-btn {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .25rem .5rem .25rem .25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: $text-muted;
+  &:hover, &[aria-expanded="true"] { background: $card-bg; border-color: $sp-line; }
+  .avatar img { width: 2.25rem; height: 2.25rem; }
+}
+.sp-user-name { color: $sp-ink; font-size: .9rem; }
+.dropdown-menu { border-radius: $sp-radius-sm; }
+
+// ---------------------------------------------------------------- Cards & page furniture
+.card {
+  border-radius: $sp-radius;
+  border: 1px solid $sp-line;
+  margin-bottom: 1.5rem;
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.5rem .5rem;
+    background: transparent;
+    h2, .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: $sp-ink;
+    }
+  }
+  .card-body { padding: 1rem 1.5rem 1.5rem; }
+}
+.sp-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  h2 { margin: 0 0 .25rem; font-size: 1.6rem; font-weight: 800; color: $sp-ink; letter-spacing: -.01em; }
+  p { margin: 0; }
+}
+.sp-segmented {
+  display: inline-flex;
+  padding: .25rem;
+  border-radius: 999px;
+  background: $card-bg;
+  border: 1px solid $sp-line;
+  .btn {
+    border: 0;
+    border-radius: 999px !important;
+    padding: .35rem .9rem;
+    font-weight: 700;
+    font-size: .875rem;
+    color: $text-muted;
+    &:hover { color: $sp-ink; }
+  }
+  .btn-check:checked + .btn {
+    background: $primary;
+    color: if($dark-mode, #11121F, #fff);
+  }
+  .btn-check:focus-visible + .btn { outline: 2px solid $primary; outline-offset: 2px; }
+}
+.sp-muted { color: $text-muted; }
+.sp-ink { color: $sp-ink; }
+.sp-num { font-variant-numeric: tabular-nums; }
+
+// ---------------------------------------------------------------- KPI cards
+.sp-kpi {
+  height: calc(100% - 1.5rem);
+  .card-body { padding: 1.25rem 1.25rem .5rem; display: flex; flex-direction: column; }
+  .sp-kpi__head { display: flex; align-items: center; gap: .625rem; margin-bottom: .75rem; }
+  .stats-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $sp-radius-sm;
+    display: grid;
+    place-items: center;
+    i { font-size: 1.05rem; height: auto; width: auto; color: #fff; }
+  }
+  .sp-kpi__label { margin: 0; font-weight: 700; color: $text-muted; font-size: .9rem; }
+  .sp-kpi__value {
+    margin: 0;
+    font-size: clamp(1.35rem, 1.1rem + .9vw, 1.85rem);
+    font-weight: 800;
+    color: $sp-ink;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .sp-kpi__foot { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .375rem; font-size: .8rem; }
+  .sp-kpi__spark { margin: auto -.5rem 0; min-height: 48px; }
+}
+.stats-icon {
+  &.indigo { background-color: $primary; }
+  &.green { background-color: $success; }
+  &.amber { background-color: if($dark-mode, $warning, #D97706); }
+  &.sky { background-color: if($dark-mode, $info, #0284C7); }
+}
+.sp-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .1rem .45rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .78rem;
+  &.is-good { background: rgba($success, .14); color: if($dark-mode, #86EFAC, #15803D); }
+  &.is-bad { background: rgba($danger, .13); color: if($dark-mode, #FCA5A5, #B91C1C); }
+  &.is-flat { background: $sp-surface-2; color: $text-muted; }
+}
+
+// ---------------------------------------------------------------- Status pills
+.sp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  &::before {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  @each $name, $c in $sp-status {
+    &.is-#{$name} {
+      background: nth($c, 1);
+      color: nth($c, 2);
+      &::before { background: nth($c, 3); }
+    }
+  }
+}
+.sp-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  &.is-ok { background: nth(map-get($sp-status, delivered), 1); color: nth(map-get($sp-status, delivered), 2); }
+  &.is-low { background: nth(map-get($sp-status, pending), 1); color: nth(map-get($sp-status, pending), 2); }
+  &.is-out { background: nth(map-get($sp-status, returned), 1); color: nth(map-get($sp-status, returned), 2); }
+}
+
+// ---------------------------------------------------------------- Lists, tables
+.sp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  > li {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid $sp-line;
+    &:last-child { border-bottom: 0; }
+  }
+}
+.sp-thumb {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $sp-radius-sm;
+  object-fit: cover;
+  background: $sp-surface-2;
+}
+.sp-rank {
+  flex: none;
+  width: 1.5rem;
+  font-weight: 800;
+  color: $text-muted;
+  font-size: .85rem;
+}
+.sp-bar {
+  height: .3rem;
+  border-radius: 999px;
+  background: $sp-surface-2;
+  overflow: hidden;
+  > span { display: block; height: 100%; border-radius: inherit; background: $primary; }
+}
+.table.sp-table {
+  margin-bottom: 0;
+  --bs-table-bg: transparent;
+  th {
+    font-size: .78rem;
+    font-weight: 700;
+    color: $text-muted;
+    border-bottom-color: $sp-line;
+    white-space: nowrap;
+  }
+  td { border-bottom-color: $sp-line; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .sp-order-id { font-weight: 800; color: $sp-ink; white-space: nowrap; }
+}
+tr.sp-row-link { cursor: pointer; }
+tr.sp-row-link:hover td { background: $sp-surface-2; }
+tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px; }
+
+// simple-datatables, adapted to the card
+.datatable-wrapper, .dataTable-wrapper {
+  .datatable-top, .dataTable-top { padding: 0 0 .75rem; }
+  .datatable-bottom, .dataTable-bottom { padding: .75rem 0 0; }
+  .datatable-container, .dataTable-container { border-bottom: 0 !important; }
+  .datatable-sorter::before, .datatable-sorter::after, .dataTable-sorter::before, .dataTable-sorter::after { opacity: .35; }
+}
+
+// ---------------------------------------------------------------- Attention panel
+.sp-attention {
+  .sp-attention__row {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    padding: .75rem;
+    margin: 0 -.75rem;
+    border-radius: $sp-radius-sm;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .15s ease;
+    &:hover { background: $sp-surface-2; }
+  }
+  .sp-attention__count {
+    flex: none;
+    min-width: 2.75rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $sp-ink;
+    text-align: right;
+  }
+}
+
+// ---------------------------------------------------------------- Products
+.sp-filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+}
+.sp-pills {
+  display: flex;
+  gap: .375rem;
+  overflow-x: auto;
+  padding-bottom: .25rem;
+  .btn {
+    flex: none;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .35rem .85rem;
+    border: 1px solid $sp-line;
+    background: $card-bg;
+    color: $text-muted;
+    &:hover { color: $sp-ink; }
+    &.active, &[aria-pressed="true"] { background: $primary; border-color: $primary; color: if($dark-mode, #11121F, #fff); }
+  }
+}
+.sp-product {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  transition: box-shadow .2s $sp-ease, transform .2s $sp-ease;
+  &:hover { transform: translateY(-2px); }
+  .sp-product__img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+    background: $sp-surface-2;
+  }
+  .sp-product__media { position: relative; }
+  .sp-product__media .sp-stock { position: absolute; top: .75rem; left: .75rem; }
+  .card-body { padding: 1rem 1.125rem 1.125rem; }
+  h3 { font-size: 1rem; font-weight: 800; color: $sp-ink; margin: 0 0 .15rem; }
+  .sp-product__price { font-size: 1.15rem; font-weight: 800; color: $sp-ink; }
+}
+.sp-products--list {
+  .sp-product {
+    flex-direction: row;
+    align-items: center;
+    .sp-product__media { flex: 0 0 7.5rem; }
+    .sp-product__img { aspect-ratio: 1; height: 100%; }
+    .sp-product__media .sp-stock { display: none; }
+    .card-body { flex: 1; }
+  }
+}
+.sp-rating { color: if($dark-mode, #FBBF24, #B45309); font-weight: 700; }
+
+// ---------------------------------------------------------------- Order drawer
+.sp-drawer {
+  --bs-offcanvas-width: min(30rem, 100vw);
+  background: $card-bg;
+  .offcanvas-header { border-bottom: 1px solid $sp-line; }
+  .offcanvas-title { font-weight: 800; color: $sp-ink; }
+  section + section { margin-top: 1.5rem; }
+  h3 { font-size: .85rem; font-weight: 800; color: $text-muted; margin-bottom: .75rem; }
+}
+.sp-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    position: relative;
+    padding: 0 0 1rem 1.75rem;
+    &::before {
+      content: "";
+      position: absolute;
+      left: .3rem;
+      top: 1.1rem;
+      bottom: 0;
+      width: 2px;
+      background: $sp-line;
+    }
+    &:last-child::before { display: none; }
+    &:last-child { padding-bottom: 0; }
+  }
+  .sp-timeline__dot {
+    position: absolute;
+    left: 0;
+    top: .3rem;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: $sp-surface-2;
+    border: 2px solid $sp-line;
+  }
+  li.is-done .sp-timeline__dot { background: $primary; border-color: $primary; }
+  li.is-current .sp-timeline__dot { background: $card-bg; border-color: $primary; box-shadow: 0 0 0 4px rgba($primary, .18); }
+  li.is-returned .sp-timeline__dot { background: $danger; border-color: $danger; }
+  li:not(.is-done):not(.is-current):not(.is-returned) { color: $text-muted; }
+}
+.sp-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: .75rem 1rem;
+  border-radius: $sp-radius-sm;
+  background: $sp-surface-2;
+  strong { color: $sp-ink; }
+}
+
+// ---------------------------------------------------------------- States
+.sp-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: $text-muted;
+  min-height: inherit;
+  > .bi { font-size: 1.75rem; color: $text-muted; }
+  p { margin: 0; max-width: 32ch; }
+  &.is-error > .bi { color: $danger; }
+  .sp-state__title { font-weight: 800; color: $sp-ink; }
+}
+.placeholder { border-radius: 6px; background-color: $text-muted; }
+.sp-skel-chart {
+  border-radius: $sp-radius-sm;
+  width: 100%;
+}
+
+// Choices.js & Flatpickr inside the filter bar
+.sp-filters {
+  .choices { margin-bottom: 0; }
+  .choices__inner {
+    min-height: 2.5rem;
+    padding: .25rem .5rem;
+    border-radius: $sp-radius-sm;
+    background: $card-bg;
+    border-color: $sp-line;
+  }
+  .form-control, .form-select { min-height: 2.5rem; border-radius: $sp-radius-sm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+  .sp-product:hover { transform: none; }
+}
