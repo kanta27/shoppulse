@@ -819,3 +819,11 @@ span.sp-thumb:not(.placeholder) {
   overflow: hidden;
   line-height: 1.3;
 }
+// Right-aligned sortable headers: keep the label clear of the sort arrows
+.dataTable-table th.text-end .dataTable-sorter { padding-right: 1.1rem; }
+
+// Keep the page title whole on tablets; only very small phones may truncate it
+@media (min-width: 400px) {
+  .sp-topbar__title { flex-shrink: 0; }
+  .sp-search { min-width: 0; }
+}
