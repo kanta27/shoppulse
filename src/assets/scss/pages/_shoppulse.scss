@@ -731,3 +731,28 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
   border-color: $primary;
   color: if($dark-mode, #11121F, #fff) !important;
 }
+
+// Settings ---------------------------------------------------------------
+.sp-choice-list {
+  display: grid;
+  gap: .75rem;
+}
+.sp-choice {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: .9rem 1rem;
+  border: 1px solid $sp-line;
+  border-radius: $card-border-radius;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+  .form-check-input { margin-top: .2rem; flex-shrink: 0; }
+  strong { color: $headings-color; }
+  &:hover { border-color: rgba($primary, .5); }
+  &:has(:checked) {
+    border-color: $primary;
+    background: rgba($primary, .06);
+  }
+}
+.sp-settings-form .form-group { margin-bottom: 1.1rem; }
+.sp-settings-form .invalid-feedback span { display: block; }

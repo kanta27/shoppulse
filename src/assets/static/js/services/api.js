@@ -5,6 +5,7 @@ import { CONFIG } from "../config.js"
 const DAY = 86_400_000
 const ENDPOINTS = ["meta", "user", "kpis", "revenueByMonth", "categories", "products", "customers", "orders", "notifications"]
 const OVERRIDES_KEY = "sp-order-overrides"
+const PROFILE_KEY = "sp-profile"
 
 let cache = null // the full dataset, fetched once per page load
 let pending = null // de-duplicates concurrent first calls
@@ -21,8 +22,13 @@ async function fetchJson(url, options) {
 function readOverrides() {
   try { return JSON.parse(localStorage.getItem(OVERRIDES_KEY)) || {} } catch { return {} }
 }
+function readProfile() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || null } catch { return null }
+}
 function applyOverrides(data) {
   if (CONFIG.source !== "json") return data
+  const profile = readProfile()
+  if (profile) data.user = { ...data.user, ...profile }
   const overrides = readOverrides()
   for (const order of data.orders) {
     if (overrides[order.id]) order.status = overrides[order.id]
@@ -302,9 +308,48 @@ export async function updateOrderStatus(id, status) {
   return order
 }
 
-/** Undo every locally saved status change (Settings → Reset demo data). */
+/** Save the signed-in user's profile: PATCH /user on the API, localStorage for JSON. */
+export async function updateProfile(profile) {
+  const data = await getData()
+  if (CONFIG.source === "api") {
+    const base = CONFIG.baseUrl.replace(/\/$/, "")
+    data.user = await fetchJson(`${base}/user`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile),
+    })
+  } else {
+    data.user = { ...data.user, ...profile }
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+  }
+  return data.user
+}
+
+/** Check that a json-server base URL answers before switching to it. */
+export async function testApi(baseUrl) {
+  const base = baseUrl.replace(/\/$/, "")
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 4000)
+  try {
+    const meta = await fetchJson(`${base}/meta`, { signal: controller.signal })
+    return { ok: true, meta }
+  } catch (error) {
+    return { ok: false, error: error.name === "AbortError" ? new Error("No answer within 4 seconds") : error }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** How many changes are saved in this browser (shown on Settings). */
+export function localChangeCount() {
+  return Object.keys(readOverrides()).length + (readProfile() ? 1 : 0)
+}
+
+/** Undo every change saved in this browser (Settings → Reset demo data). */
 export function clearLocalChanges() {
   localStorage.removeItem(OVERRIDES_KEY)
+  localStorage.removeItem(PROFILE_KEY)
+  localStorage.removeItem("sp-notifications-read")
   cache = null
 }
 

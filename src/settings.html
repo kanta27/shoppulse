@@ -1,0 +1,166 @@
+{% set title = 'Settings' %}
+{% set filename = 'settings.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <section class="row">
+        <div class="col-12 col-xl-7">
+            <article class="card">
+                <div class="card-header">
+                    <h2>Profile</h2>
+                    <span class="small sp-muted">Shown in the top bar and on order notes</span>
+                </div>
+                <div class="card-body">
+                    <form id="profile-form" class="sp-settings-form" novalidate data-parsley-validate>
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="form-group mandatory">
+                                    <label for="profile-name" class="form-label">Full name</label>
+                                    <input type="text" id="profile-name" name="name" class="form-control" autocomplete="name"
+                                        required data-parsley-required-message="Enter your name."
+                                        data-parsley-minlength="2" data-parsley-maxlength="60"
+                                        data-parsley-minlength-message="Use at least 2 characters.">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group mandatory">
+                                    <label for="profile-email" class="form-label">Work email</label>
+                                    <input type="email" id="profile-email" name="email" class="form-control" autocomplete="email"
+                                        required data-parsley-required-message="Enter your work email."
+                                        data-parsley-type-message="Enter an email like name@company.com.">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group mandatory">
+                                    <label for="profile-role" class="form-label">Role</label>
+                                    <select id="profile-role" name="role" class="form-select" required
+                                        data-parsley-required-message="Choose a role.">
+                                        <option value="">Choose a role</option>
+                                        <option>Founder</option>
+                                        <option>Ops Manager</option>
+                                        <option>Fulfilment Lead</option>
+                                        <option>Customer Support</option>
+                                        <option>Marketing</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="profile-phone" class="form-label">Mobile <span class="sp-muted fw-normal">(optional)</span></label>
+                                    <input type="tel" id="profile-phone" name="phone" class="form-control" autocomplete="tel" inputmode="tel"
+                                        data-parsley-pattern="^(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$"
+                                        data-parsley-pattern-message="Enter a 10-digit Indian mobile number, like 98765 43210.">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+                            <button type="submit" class="btn btn-primary" id="profile-save">Save profile</button>
+                            <button type="reset" class="btn btn-outline-secondary" id="profile-reset">Discard changes</button>
+                        </div>
+                    </form>
+                </div>
+            </article>
+
+            <article class="card" id="data-source">
+                <div class="card-header">
+                    <h2>Data source</h2>
+                    <span class="small sp-muted">Where every page loads its data from</span>
+                </div>
+                <div class="card-body">
+                    <fieldset class="sp-choice-list">
+                        <legend class="visually-hidden">Data source</legend>
+                        <label class="sp-choice" for="source-json">
+                            <input class="form-check-input" type="radio" name="source" id="source-json" value="json">
+                            <span>
+                                <strong>Static data.json</strong>
+                                <span class="sp-muted d-block small">Bundled with the site. Works anywhere, including GitHub Pages. Changes are saved in this browser.</span>
+                            </span>
+                        </label>
+                        <label class="sp-choice" for="source-api">
+                            <input class="form-check-input" type="radio" name="source" id="source-api" value="api">
+                            <span>
+                                <strong>Mock REST API (json-server)</strong>
+                                <span class="sp-muted d-block small">Start it with <code>npm run api</code>. Status changes are written to <code>db.json</code>.</span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <div class="form-group mt-3">
+                        <label for="api-url" class="form-label">API base URL</label>
+                        <div class="input-group">
+                            <input type="url" id="api-url" class="form-control" spellcheck="false" autocomplete="off">
+                            <button class="btn btn-outline-primary" type="button" id="api-test">Test connection</button>
+                        </div>
+                        <p class="small mt-2 mb-0" id="api-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="btn btn-primary mt-3" id="source-apply">Use this source</button>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-12 col-xl-5">
+            <article class="card">
+                <div class="card-header">
+                    <h2>Appearance</h2>
+                </div>
+                <div class="card-body">
+                    <p class="form-label mb-2" id="theme-label">Theme</p>
+                    <div class="sp-segmented mb-1" role="radiogroup" aria-labelledby="theme-label" id="theme-picker">
+                        <input type="radio" class="btn-check" name="theme" id="theme-light" value="light" autocomplete="off">
+                        <label class="btn" for="theme-light"><i class="bi bi-sun" aria-hidden="true"></i> Light</label>
+                        <input type="radio" class="btn-check" name="theme" id="theme-dark" value="dark" autocomplete="off">
+                        <label class="btn" for="theme-dark"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dark</label>
+                        <input type="radio" class="btn-check" name="theme" id="theme-system" value="system" autocomplete="off">
+                        <label class="btn" for="theme-system"><i class="bi bi-circle-half" aria-hidden="true"></i> System</label>
+                    </div>
+                    <p class="small sp-muted mb-4">System follows your device setting.</p>
+
+                    <p class="form-label mb-2" id="currency-label">Amounts</p>
+                    <div class="sp-segmented mb-1" role="radiogroup" aria-labelledby="currency-label" id="currency-picker">
+                        <input type="radio" class="btn-check" name="currency" id="currency-full" value="full" autocomplete="off">
+                        <label class="btn" for="currency-full">₹1,24,500</label>
+                        <input type="radio" class="btn-check" name="currency" id="currency-compact" value="compact" autocomplete="off">
+                        <label class="btn" for="currency-compact">₹1.2L</label>
+                    </div>
+                    <p class="small sp-muted mb-0">Compact uses lakh (L) and crore (Cr) in tables and cards.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>Demo data</h2>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3" id="local-changes">No changes saved in this browser.</p>
+                    <button type="button" class="btn btn-outline-danger" id="reset-data">Reset demo data</button>
+                </div>
+            </article>
+        </div>
+    </section>
+</div>
+
+<div class="modal fade" id="reset-modal" tabindex="-1" aria-labelledby="reset-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="reset-title">Reset demo data?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Order status changes, your profile edits and read notifications saved in this browser will be removed. Theme and display choices stay.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep my changes</button>
+                <button type="button" class="btn btn-danger" id="reset-confirm">Reset data</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/jquery/jquery.min.js"></script>
+<script src="assets/extensions/parsleyjs/parsley.min.js"></script>
+<script type="module" src="assets/static/js/pages/settings.js"></script>
+{% endblock %}
