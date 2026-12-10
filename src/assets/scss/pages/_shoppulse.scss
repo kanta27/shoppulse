@@ -651,3 +651,23 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
   }
   .sp-product:hover { transform: none; }
 }
+
+// ---------------------------------------------------------------- Toasts (Toastify)
+.toastify.sp-toast-wrap {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: .75rem 1rem;
+  border-radius: $sp-radius-sm;
+  background: if($dark-mode, #2A2C48, #1E1B3A);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45);
+  .sp-toast { display: flex; align-items: center; gap: .6rem; }
+  &.is-success .bi { color: #4ADE80; }
+  &.is-error .bi { color: #F87171; }
+  &.is-warning .bi { color: #FBBF24; }
+  &.is-info .bi { color: #38BDF8; }
+  .toast-close { color: #fff; opacity: .7; padding-left: .5rem; }
+}

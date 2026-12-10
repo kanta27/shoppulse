@@ -89,6 +89,9 @@
     <script src="assets/static/js/components/dark.js"></script>
     <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
     <script src="assets/extensions/toastify-js/src/toastify.js"></script>
+    <script src="assets/extensions/dayjs/dayjs.min.js"></script>
+    <script src="assets/extensions/dayjs/plugin/relativeTime.js"></script>
+    <script>dayjs.extend(window.dayjs_plugin_relativeTime)</script>
 
     {% if isDev %}
     <script src="assets/js/app.js" type="module"></script>
