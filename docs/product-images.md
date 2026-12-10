@@ -7,7 +7,7 @@ A few details about how the files were made:
 - **Spare tiles.** Each sheet has one spare tile (a rosemary sprig, a towel, turmeric roots, lavender), and those tiles were discarded.
 - **Padding.** Tiles taller than 4:3 were widened by stretching their own plain backdrop instead of being cropped, so no product is cut off.
 - **Watermark.** Gemini's visible sparkle mark fell on one product tile, P-1008, and was softened there. The images still carry Gemini's invisible SynthID watermark.
-- **Provenance.** Each file's prompt and tile position are embedded in the image itself (`impeccable embed-prompt --read <file>` shows them).
+- **Provenance.** Each image has a `.webp.json` file beside it holding its prompt and tile position (`impeccable embed-prompt --read <file>` shows them).
 
 | Sheet | Products | Grid |
 | --- | --- | --- |

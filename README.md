@@ -182,7 +182,7 @@ Money is stored as whole rupees and shown with Indian digit grouping (`Intl.Numb
 - **More data than first planned.** The plan suggested about 150 orders and 60 customers. That is too few for a 7-day vs 90-day comparison to mean anything, so the generator makes a full year: 1,818 orders and 900 customers. `data.json` is about 840 KB, which is fine for a demo.
 - **The data ends on 30 Nov 2026.** Periods are measured back from the last order, not from today's date, so the dashboard never looks empty.
 - **Mazer's demo pages were kept** rather than deleted, to keep the diff focused. They still build, and are reachable by URL.
-- **Product photos** are 40 unbranded packshots generated with Google Gemini as five contact sheets, sliced into 800×600 WebP files (about 8 KB each) under `assets/static/images/products/`. The prompts and how the sheets were cut are in [docs/product-images.md](docs/product-images.md), and each file also carries its prompt in its own metadata. If an image is missing, the card shows a neutral box icon instead of a broken image.
+- **Product photos** are 40 unbranded packshots generated with Google Gemini as five contact sheets, sliced into 800×600 WebP files (about 8 KB each) under `assets/static/images/products/`. The prompts and how the sheets were cut are in [docs/product-images.md](docs/product-images.md), and each image has a `.webp.json` file beside it with its exact prompt. If an image is missing, the card shows a neutral box icon instead of a broken image.
 
 ## Commit history
 
