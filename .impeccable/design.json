@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: ShopPulse",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Briefing Indigo", "canonical": "#4F46E5", "tonalRamp": ["#1E1B4B", "#312E81", "#3730A3", "#4338CA", "#4F46E5", "#818CF8", "#C7D2FE", "#EEF0FD"] },
+      "primary-dark": { "role": "primary", "displayName": "Briefing Indigo (dark theme)", "canonical": "#818CF8", "tonalRamp": ["#1E1B4B", "#312E81", "#3730A3", "#4338CA", "#4F46E5", "#818CF8", "#C7D2FE", "#EEF0FD"] },
+      "primary-deep": { "role": "primary", "displayName": "Deep Indigo" },
+      "primary-wash": { "role": "primary", "displayName": "Indigo Wash" },
+      "ground": { "role": "neutral", "displayName": "Morning Paper", "tonalRamp": ["#11121F", "#191A2B", "#202238", "#4B5468", "#5B6478", "#E6E8F2", "#F0F1F8", "#F5F6FB"] },
+      "card": { "role": "neutral", "displayName": "Card White" },
+      "surface-2": { "role": "neutral", "displayName": "Recessed Surface" },
+      "line": { "role": "neutral", "displayName": "Hairline" },
+      "ink": { "role": "neutral", "displayName": "Indigo Ink" },
+      "body-text": { "role": "neutral", "displayName": "Body Slate" },
+      "muted": { "role": "neutral", "displayName": "Muted Slate" },
+      "nav-ink": { "role": "neutral", "displayName": "Nav Ink" },
+      "ground-dark": { "role": "neutral", "displayName": "Night Paper" },
+      "card-dark": { "role": "neutral", "displayName": "Night Card" },
+      "surface-2-dark": { "role": "neutral", "displayName": "Night Recess" },
+      "line-dark": { "role": "neutral", "displayName": "Night Hairline" },
+      "ink-dark": { "role": "neutral", "displayName": "Night Ink" },
+      "body-text-dark": { "role": "neutral", "displayName": "Night Body" },
+      "muted-dark": { "role": "neutral", "displayName": "Night Muted" },
+      "success": { "role": "status", "displayName": "Delivered Green", "tonalRamp": ["#14532D", "#166534", "#15803D", "#16A34A", "#4ADE80", "#86EFAC", "#BBF7D0", "#DCFCE7"] },
+      "warning": { "role": "status", "displayName": "Pending Amber", "tonalRamp": ["#78350F", "#92400E", "#B45309", "#D97706", "#F59E0B", "#FCD34D", "#FDE68A", "#FEF3C7"] },
+      "danger": { "role": "status", "displayName": "Returned Red", "tonalRamp": ["#7F1D1D", "#991B1B", "#B91C1C", "#DC2626", "#F87171", "#FCA5A5", "#FECACA", "#FEE2E2"] },
+      "info": { "role": "status", "displayName": "Processing Sky", "tonalRamp": ["#0C4A6E", "#075985", "#0369A1", "#0284C7", "#0EA5E9", "#38BDF8", "#7DD3FC", "#E0F2FE"] },
+      "chart-magenta": { "role": "chart", "displayName": "Category Magenta" },
+      "chart-teal": { "role": "chart", "displayName": "Category Teal" },
+      "chart-slate": { "role": "chart", "displayName": "Category Slate" },
+      "chart-lavender": { "role": "chart", "displayName": "Category Lavender" },
+      "toast-bg": { "role": "neutral", "displayName": "Toast Ink" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "KPI Figure", "purpose": "KPI values only; about 29.6px at 1440." },
+      "headline": { "displayName": "Greeting", "purpose": "Overview greeting line, 25.6px." },
+      "title-page": { "displayName": "Page Title", "purpose": "Topbar page title, 20px; 18px below 400px." },
+      "title": { "displayName": "Card Title", "purpose": "Card headers, 16.8px/800." },
+      "body": { "displayName": "Body", "purpose": "Text and table cells, 16px, tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "KPI labels, segmented options, filter pills." },
+      "label-sm": { "displayName": "Small Label", "purpose": "Status, stock and delta pills; table headers; nav counts." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 2px rgba(30,27,75,.04), 0 6px 16px -4px rgba(30,27,75,.08)", "purpose": "Every card and the notification menu, light theme." },
+      { "name": "card-rest-dark", "value": "0 1px 2px rgba(0,0,0,.3), 0 8px 20px -6px rgba(0,0,0,.45)", "purpose": "Every card, dark theme." },
+      { "name": "toast", "value": "0 10px 30px -10px rgba(0,0,0,.45)", "purpose": "Toast notifications." },
+      { "name": "timeline-current", "value": "0 0 0 4px rgba(79,70,229,.18)", "purpose": "Current step ring in the order timeline." },
+      { "name": "focus", "value": "outline: 2px solid var(--sp-primary); outline-offset: 2px", "purpose": "Visible focus on links, rows and custom controls." }
+    ],
+    "motion": [
+      { "name": "ease-out-soft", "value": "cubic-bezier(.22, 1, .36, 1)", "purpose": "Product card lift, skip link." },
+      { "name": "state-change", "value": "150ms ease", "purpose": "Background and colour changes on links, nav, icon buttons, rows." },
+      { "name": "card-lift", "value": "200ms, translateY(-2px)", "purpose": "Product card hover only." },
+      { "name": "chart-draw", "value": "400ms", "purpose": "ApexCharts animation; disabled under prefers-reduced-motion." },
+      { "name": "reduced-motion", "value": "transition/animation 0.01ms", "purpose": "All motion collapses under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "phone-sm", "value": "400px" },
+      { "name": "sm", "value": "576px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "992px" },
+      { "name": "xl", "value": "1200px" },
+      { "name": "xxl", "value": "1400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action in a region.",
+      "html": "<button class=\"ds-btn-primary\">Mark as shipped</button>",
+      "css": ".ds-btn-primary { font-family: Nunito, system-ui, sans-serif; font-size: 1rem; font-weight: 600; background: #4F46E5; color: #fff; border: 1px solid #4F46E5; border-radius: 8px; padding: 6px 12px; cursor: pointer; transition: background-color .15s ease; } .ds-btn-primary:hover { background: #4338CA; border-color: #4338CA; } .ds-btn-primary:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline-primary",
+      "description": "Secondary actions: Retry, View all orders, Reset filters.",
+      "html": "<button class=\"ds-btn-outline\">View all orders</button>",
+      "css": ".ds-btn-outline { font-family: Nunito, system-ui, sans-serif; font-size: .875rem; background: transparent; color: #4F46E5; border: 1px solid #4F46E5; border-radius: 6px; padding: 4px 8px; cursor: pointer; transition: background-color .15s ease, color .15s ease; } .ds-btn-outline:hover { background: #4F46E5; color: #fff; } .ds-btn-outline:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Period Control",
+      "kind": "chip",
+      "refersTo": "segmented-option-active",
+      "description": "7D / 30D / 90D / 12M period switch in the greeting row.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Period\"><button class=\"ds-seg__opt\">7D</button><button class=\"ds-seg__opt is-on\" aria-checked=\"true\">30D</button><button class=\"ds-seg__opt\">90D</button><button class=\"ds-seg__opt\">12M</button></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid #E6E8F2; font-family: Nunito, system-ui, sans-serif; } .ds-seg__opt { border: 0; background: transparent; border-radius: 999px; padding: 5.6px 14.4px; font-weight: 700; font-size: .875rem; color: #5B6478; cursor: pointer; } .ds-seg__opt:hover { color: #1E1B3A; } .ds-seg__opt.is-on { background: #4F46E5; color: #fff; } .ds-seg__opt:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pending",
+      "description": "The five order states, tinted pill with a dot.",
+      "html": "<span class=\"ds-status is-pending\">Pending</span> <span class=\"ds-status is-processing\">Processing</span> <span class=\"ds-status is-shipped\">Shipped</span> <span class=\"ds-status is-delivered\">Delivered</span> <span class=\"ds-status is-returned\">Returned</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-family: Nunito, system-ui, sans-serif; font-size: .78rem; font-weight: 700; white-space: nowrap; } .ds-status::before { content: ''; width: 6.4px; height: 6.4px; border-radius: 50%; background: var(--dot); } .ds-status.is-pending { background: #FEF3C7; color: #92400E; --dot: #D97706; } .ds-status.is-processing { background: #E0F2FE; color: #075985; --dot: #0284C7; } .ds-status.is-shipped { background: #EEF0FD; color: #3730A3; --dot: #4F46E5; } .ds-status.is-delivered { background: #DCFCE7; color: #166534; --dot: #16A34A; } .ds-status.is-returned { background: #FEE2E2; color: #991B1B; --dot: #DC2626; }"
+    },
+    {
+      "name": "KPI Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Label, quiet indigo icon tile, large tabular value, delta pill and comparison.",
+      "html": "<article class=\"ds-kpi\"><div class=\"ds-kpi__head\"><span class=\"ds-kpi__icon\" aria-hidden=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M4 2h8v1.5H9.6c.4.4.7.9.8 1.5H12v1.5h-1.6C10.1 8 8.8 9 7 9.1L11 14H9L5 9.1V7.6h2c1 0 1.7-.4 1.9-1.1H4V5h4.9C8.7 4.3 8 3.9 7 3.5H4z\"/></svg></span><p class=\"ds-kpi__label\">Revenue</p></div><p class=\"ds-kpi__value\">₹3,07,859</p><div class=\"ds-kpi__foot\"><span class=\"ds-delta is-good\">↑ +13.0%</span><span class=\"ds-kpi__vs\">vs ₹2,72,542</span></div></article>",
+      "css": ".ds-kpi { font-family: Nunito, system-ui, sans-serif; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #E6E8F2; border-radius: 12px; box-shadow: 0 1px 2px rgba(30,27,75,.04), 0 6px 16px -4px rgba(30,27,75,.08); padding: 20px; max-width: 260px; } .ds-kpi__head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .ds-kpi__icon { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: rgba(79,70,229,.1); color: #4F46E5; } .ds-kpi__label { margin: 0; font-weight: 700; font-size: .9rem; color: #5B6478; } .ds-kpi__value { margin: 0; font-size: 1.85rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: #1E1B3A; } .ds-kpi__foot { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: .8rem; color: #5B6478; } .ds-delta { display: inline-flex; padding: 1.6px 7.2px; border-radius: 999px; font-weight: 800; font-size: .78rem; } .ds-delta.is-good { background: rgba(22,163,74,.14); color: #15803D; } .ds-delta.is-bad { background: rgba(220,38,38,.13); color: #B91C1C; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Topbar pill search with a shortcut hint.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\"/><path d=\"m11 11 3.5 3.5\"/></svg><input placeholder=\"Search orders, customers, cities\" aria-label=\"Search\"><kbd>/</kbd></label>",
+      "css": ".ds-search { position: relative; display: flex; align-items: center; width: 26rem; max-width: 100%; color: #5B6478; font-family: Nunito, system-ui, sans-serif; } .ds-search svg { position: absolute; left: 14px; } .ds-search input { width: 100%; height: 40px; padding: 0 36px 0 38px; border-radius: 999px; border: 1px solid #E6E8F2; background: #fff; font: inherit; color: #1E1B3A; } .ds-search input:focus { outline: none; border-color: #A7A3F2; box-shadow: 0 0 0 4px rgba(79,70,229,.25); } .ds-search kbd { position: absolute; right: 12px; padding: 1px 6px; font-size: .75rem; background: #F0F1F8; color: #5B6478; border: 1px solid #E6E8F2; border-radius: 4px; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Sidebar links with counts; the active link fills indigo.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-nav__link is-active\" href=\"#\" aria-current=\"page\">Overview</a><a class=\"ds-nav__link\" href=\"#\">Orders <span class=\"ds-count\">34</span></a><a class=\"ds-nav__link\" href=\"#\">Products <span class=\"ds-count is-warn\">5</span></a></nav>",
+      "css": ".ds-nav { display: grid; gap: 4px; width: 260px; padding: 16px; background: #fff; border-right: 1px solid #E6E8F2; font-family: Nunito, system-ui, sans-serif; } .ds-nav__link { display: flex; justify-content: space-between; align-items: center; padding: 10.4px 14.4px; border-radius: 8px; font-weight: 600; color: #312E5A; text-decoration: none; transition: background-color .15s ease, color .15s ease; } .ds-nav__link:hover { background: #EEF0FD; } .ds-nav__link.is-active { background: #4F46E5; color: #fff; } .ds-nav__link:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; } .ds-count { min-width: 24px; padding: 3px 7px; border-radius: 999px; font-size: .75rem; font-weight: 700; text-align: center; background: rgba(79,70,229,.12); color: #4F46E5; } .ds-count.is-warn { background: rgba(245,158,11,.18); color: #92400E; }"
+    },
+    {
+      "name": "Needs Attention Row",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Action item: large count, title, reason, chevron; whole row links.",
+      "html": "<a class=\"ds-attn\" href=\"#\"><span class=\"ds-attn__count is-urgent\">14</span><span class=\"ds-attn__text\"><strong>Orders stuck 48h+</strong><span>Pending or processing for over two days</span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"m6 3 5 5-5 5\"/></svg></a>",
+      "css": ".ds-attn { display: flex; align-items: center; gap: 14px; padding: 12px; max-width: 320px; border-radius: 8px; color: #4B5468; text-decoration: none; font-family: Nunito, system-ui, sans-serif; transition: background-color .15s ease; } .ds-attn:hover { background: #F0F1F8; } .ds-attn:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; } .ds-attn__count { min-width: 44px; text-align: right; font-size: 1.5rem; font-weight: 800; color: #1E1B3A; font-variant-numeric: tabular-nums; } .ds-attn__count.is-urgent { color: #B91C1C; } .ds-attn__count.is-warn { color: #B45309; } .ds-attn__text { display: grid; flex: 1; font-size: .875rem; } .ds-attn__text strong { color: #1E1B3A; font-size: 1rem; }"
+    },
+    {
+      "name": "Warning Banner",
+      "kind": "custom",
+      "refersTo": "banner-warn",
+      "description": "In-page amber banner using the Pending tokens.",
+      "html": "<div class=\"ds-banner\" role=\"status\"><span><strong>5 products are below their reorder level</strong>, 1 out of stock.</span><button class=\"ds-banner__btn\">Show them</button></div>",
+      "css": ".ds-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #FEF3C7; color: #92400E; font-family: Nunito, system-ui, sans-serif; } .ds-banner__btn { font: inherit; font-weight: 700; color: inherit; border: 1px solid currentColor; background: transparent; border-radius: 6px; padding: 4px 8px; cursor: pointer; } .ds-banner__btn:hover, .ds-banner__btn:focus-visible { background: rgba(146,64,14,.1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Morning Briefing",
+    "overview": "ShopPulse is read once each morning, top to bottom, by a manager who wants four answers fast: how the numbers moved, what drove it, which orders are stuck, what is running out. The system is restrained on purpose. The ground is a cool indigo-tinted paper, cards are white, and the ink is a deep indigo-black. Indigo itself appears only where it means \"this is the one\": the primary action, the active nav item, the selected period, and the main data series. Everything else is quiet so that the few colours that carry meaning (status, deltas, warnings) are read as signals, not decoration.\n\nDensity is moderate: generous card padding (24px), one 24px rhythm between cards, and figures set large and heavy in tabular numerals. Action items sit beside the numbers rather than below them. The system is an adaptation of Mazer, not a replacement: every colour change goes through Mazer's Sass variables, and the ShopPulse component layer (`src/assets/scss/pages/_shoppulse.scss`) compiles twice, once per theme, so light and dark are generated from the same rules.",
+    "keyCharacteristics": [
+      "Cool indigo-tinted neutrals; indigo reserved for primary action, active state and the main series.",
+      "Status colour does a job: five order states, each a tinted pill with a dot.",
+      "Nunito throughout, weight 800 for titles and figures, tabular numerals on every number.",
+      "12px cards with a hairline border and one soft two-layer shadow.",
+      "Every data region has loading, empty and error states.",
+      "Light and dark from one source; charts re-theme live."
+    ],
+    "rules": [
+      { "name": "The One Indigo Rule", "body": "Indigo marks the single selected or primary thing in a region: the active nav item, the chosen period, the primary button, the main series. If two indigo blocks compete in one card, one of them is wrong.", "section": "colors" },
+      { "name": "The Signal Rule", "body": "Amber, green and red mean pending/low, done/healthy and returned/bad, everywhere. They never decorate, never tint KPI icons, and never appear as categories in a chart.", "section": "colors" },
+      { "name": "The Same-Source Rule", "body": "Theme colour comes only from Sass variables compiled per theme and the `--sp-*` custom properties derived from them. No per-page hex values; status hues live only in `$sp-status`.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "`font-variant-numeric: tabular-nums` is set on `body`; every figure aligns in columns. Money is INR with Indian grouping (₹12,34,567) via `utils/format.js`; chart axes use the compact form.", "section": "typography" },
+      { "name": "The Weight-Not-Face Rule", "body": "Hierarchy is built with Nunito weights 400/700/800. Don't add a display face or uppercase tracked labels.", "section": "typography" },
+      { "name": "The One Shadow Rule", "body": "Cards carry one shadow at rest. Hover changes background or, for product cards only, a 2px lift; it never deepens the shadow stack.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do change colour through `_variables.scss` and `themes/dark/_variables-dark.scss`, and add components to `_shoppulse.scss`, so both themes compile from one rule.",
+      "Do read chart colours from `themeColors()`; never hard-code a hex in a chart config.",
+      "Do keep indigo for the main series and the one selected or primary element in a region.",
+      "Do show order status only with `statusBadge()` and the five `$sp-status` pills.",
+      "Do set every figure in tabular numerals and format money with `formatINR()`.",
+      "Do give every new data region a skeleton, an empty state and an error state with Retry, using `withStates()`.",
+      "Do put dark ink on any light-indigo fill in dark mode, and keep text at 4.5:1 in both themes.",
+      "Do give icon-only buttons an `aria-label`, keep the 2px primary focus outline, and keep the drawer and menus keyboard operable.",
+      "Do let wide tables scroll inside their card."
+    ],
+    "donts": [
+      "Don't use amber, green or red as categorical chart colours or as decoration; they are reserved for status, stock and deltas.",
+      "Don't colour KPI icon tiles per metric; colour belongs to the delta.",
+      "Don't add Mazer's decorative stat-tile or filler widgets from its demo dashboard.",
+      "Don't stack shadows or deepen them on hover.",
+      "Don't introduce a second typeface or uppercase tracked labels.",
+      "Don't let the page scroll horizontally at 360px.",
+      "Don't present the synthetic data as real; the footer keeps \"Demo data, not real customers\" and the Mazer credit."
+    ]
+  }
+}
