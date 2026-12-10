@@ -4,34 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }} - {{ web_title }}</title>
+    <meta name="description" content="ShopPulse: operations dashboard for a D2C e-commerce brand">
+    <title>{{ title }} · {{ web_title }}</title>
     {% block stylesfirst %}{% endblock %}
     <link rel="stylesheet" href="assets/scss/app.scss">
     <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/extensions/toastify-js/src/toastify.css">
+    <link rel="icon" href="assets/static/images/logo/favicon.svg" type="image/svg+xml">
     {% block styles %}{% endblock %}
 </head>
 
 <body>
     <script src="assets/static/js/initTheme.js"></script>
+    <a class="sp-skip-link" href="#main-content">Skip to content</a>
     <div id="app">
         <div id="sidebar">
             {% include "src/layouts/sidebar.html" %}
         </div>
         <div id="main">
-            <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
-                    <i class="bi bi-justify fs-3"></i>
+            <header class="sp-topbar" role="banner">
+                <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open menu">
+                    <i class="bi bi-list fs-3" aria-hidden="true"></i>
                 </a>
+                <h1 class="sp-topbar__title">{{ title }}</h1>
+
+                <form class="sp-search d-none d-md-flex" role="search" action="orders.html" method="get">
+                    <label for="global-search" class="visually-hidden">Search orders, customers or cities</label>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="global-search" name="q" type="search" class="form-control"
+                        placeholder="Search orders, customers, cities" autocomplete="off">
+                    <kbd class="d-none d-lg-inline" aria-hidden="true">/</kbd>
+                </form>
+
+                <div class="sp-topbar__actions">
+                    <a href="orders.html" class="sp-icon-btn d-md-none" aria-label="Search orders">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="sp-icon-btn" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                        <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+                    </button>
+
+                    <div class="dropdown">
+                        <button type="button" class="sp-icon-btn position-relative" id="notif-toggle"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+                            <i class="bi bi-bell" aria-hidden="true"></i>
+                            <span class="sp-notif-dot d-none" data-notif-count></span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end sp-notif-menu" aria-labelledby="notif-toggle">
+                            <div class="d-flex justify-content-between align-items-center px-3 pt-2 pb-1">
+                                <h2 class="h6 mb-0">Notifications</h2>
+                                <button type="button" class="btn btn-link btn-sm p-0" data-notif-read>Mark all read</button>
+                            </div>
+                            <ul class="list-unstyled mb-0" data-notif-list>
+                                <li class="px-3 py-2 placeholder-glow"><span class="placeholder col-10"></span></li>
+                                <li class="px-3 py-2 placeholder-glow"><span class="placeholder col-8"></span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="dropdown">
+                        <button type="button" class="sp-user-btn" id="user-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                            <span class="avatar avatar-md"><img src="assets/static/images/faces/1.jpg" alt="" data-user-avatar></span>
+                            <span class="d-none d-lg-flex flex-column text-start lh-sm">
+                                <span class="fw-bold sp-user-name" data-user-name>&nbsp;</span>
+                                <span class="small text-muted" data-user-role>&nbsp;</span>
+                            </span>
+                            <i class="bi bi-chevron-down small d-none d-lg-inline" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-toggle">
+                            <li><a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile &amp; settings</a></li>
+                            <li><a class="dropdown-item" href="settings.html#data-source"><i class="bi bi-database me-2" aria-hidden="true"></i>Data source</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="auth-login.html"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Sign out</a></li>
+                        </ul>
+                    </div>
+                </div>
             </header>
-            {% block content %}{% endblock %}
+            <main id="main-content" tabindex="-1">
+                {% block content %}{% endblock %}
+            </main>
             {% include '../partials/footer.html' %}
         </div>
     </div>
     <script src="assets/static/js/components/dark.js"></script>
     <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-    
+    <script src="assets/extensions/toastify-js/src/toastify.js"></script>
+
     {% if isDev %}
     <script src="assets/js/app.js" type="module"></script>
     {% else %}
@@ -39,6 +97,7 @@
     {% endif %}
 
     {% block js %}{% endblock %}
+    <script type="module" src="assets/static/js/components/topbar.js"></script>
 </body>
 
 </html>
