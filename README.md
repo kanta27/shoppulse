@@ -2,7 +2,7 @@
 
 An operations dashboard for a fictional Indian D2C beauty and wellness brand, built by adapting the [Mazer](https://github.com/zuramai/mazer) Bootstrap 5 admin template. Every number on screen comes from `data.json` or from a json-server mock REST API. Nothing on the five ShopPulse pages is hard-coded.
 
-> Live demo: _added once GitHub Pages is enabled for this repository._
+> **Live demo:** https://kanta27.github.io/shoppulse/  ·  **Repository:** https://github.com/kanta27/shoppulse
 > All data is synthetic. Names, emails and orders are generated and belong to no real person.
 
 ![Overview, light mode](docs/screenshots/overview-light.png)

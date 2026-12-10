@@ -64,16 +64,16 @@ function renderTable(d) {
     `<table class="table sp-table" id="customers-dt">
       <caption class="visually-hidden">Customers, sortable by any column</caption>
       <thead><tr>
-        <th scope="col">Customer</th><th scope="col">City</th><th scope="col" class="d-none d-md-table-cell">Segment</th>
+        <th scope="col">Customer</th><th scope="col" class="d-none d-md-table-cell">City</th><th scope="col" class="d-none d-md-table-cell">Segment</th>
         <th scope="col" class="text-end">Orders</th><th scope="col" class="text-end">Lifetime value</th>
         <th scope="col" class="d-none d-lg-table-cell">First order</th><th scope="col" class="d-none d-lg-table-cell">Last order</th>
       </tr></thead>
       <tbody>${rows
         .map(
           (c) => `<tr>
-            <td data-content="${esc(c.name)}"><span class="fw-bold sp-ink">${esc(c.name)}</span><span class="d-block small sp-muted">${esc(c.id)}</span></td>
-            <td>${esc(c.city)}</td>
-            <td class="d-none d-md-table-cell" data-content="${c.segment}"><span class="sp-status ${c.segment === "returning" ? "is-shipped" : "is-pending"}">${c.segment === "returning" ? "Returning" : "New"}</span></td>
+            <td data-content="${esc(c.name)}"><span class="fw-bold sp-ink">${esc(c.name)}</span><span class="d-block small sp-muted">${esc(c.id)}<span class="d-md-none"> · ${esc(c.city)}</span></span></td>
+            <td class="d-none d-md-table-cell">${esc(c.city)}</td>
+            <td class="d-none d-md-table-cell" data-content="${c.segment}"><span class="sp-segment ${c.segment === "returning" ? "is-returning" : "is-new"}">${c.segment === "returning" ? "Returning" : "New"}</span></td>
             <td class="text-end" data-content="${c.orders}">${formatNumber(c.orders)}</td>
             <td class="text-end fw-bold sp-ink" data-content="${c.lifetimeValue}">${formatINR(c.lifetimeValue, { compact: false })}</td>
             <td class="d-none d-lg-table-cell" data-content="${Date.parse(c.firstOrder)}">${formatDate(c.firstOrder)}</td>

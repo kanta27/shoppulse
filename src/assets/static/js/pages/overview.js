@@ -105,6 +105,7 @@ function renderTrend(o) {
       { opposite: true, min: 0, forceNiceScale: true, labels: { formatter: (v) => formatNumber(v) } },
     ],
     tooltip: { shared: true, y: { formatter: (v, { seriesIndex }) => (seriesIndex === 0 ? formatINR(v, { compact: false }) : `${formatNumber(v)} orders`) } },
+    responsive: [{ breakpoint: 576, options: { xaxis: { tickAmount: Math.min(o.trend.length - 1, 3), labels: { rotate: 0, hideOverlappingLabels: true, style: { fontSize: "11px" } } } } }],
   }))
 }
 
@@ -217,17 +218,17 @@ function renderRecentOrders(o) {
         <caption class="visually-hidden">The 8 most recent orders</caption>
         <thead><tr>
           <th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="d-none d-md-table-cell">City</th>
-          <th scope="col" class="d-none d-lg-table-cell">Placed</th><th scope="col" class="text-end">Total</th><th scope="col">Status</th>
+          <th scope="col" class="d-none d-lg-table-cell">Placed</th><th scope="col" class="text-end d-none d-md-table-cell">Total</th><th scope="col" class="d-none d-md-table-cell">Status</th>
         </tr></thead>
         <tbody>${o.recentOrders
           .map(
             (r) => `<tr>
-              <td><a class="sp-order-id" href="orders.html?q=${encodeURIComponent(r.id)}">${esc(r.id)}</a></td>
+              <td><a class="sp-order-id" href="orders.html?q=${encodeURIComponent(r.id)}">${esc(r.id)}</a><span class="sp-cell-meta d-md-none"><span class="fw-bold sp-ink">${formatINR(r.total, { compact: false })}</span>${statusBadge(r.status)}</span></td>
               <td>${esc(r.customerName)}<span class="d-block small sp-muted d-md-none">${esc(r.city)}</span></td>
               <td class="d-none d-md-table-cell">${esc(r.city)}</td>
               <td class="d-none d-lg-table-cell sp-muted">${formatDate(r.date, "D MMM, h:mm A")}</td>
-              <td class="text-end fw-bold sp-ink">${formatINR(r.total, { compact: false })}</td>
-              <td>${statusBadge(r.status)}</td>
+              <td class="text-end fw-bold sp-ink d-none d-md-table-cell">${formatINR(r.total, { compact: false })}</td>
+              <td class="d-none d-md-table-cell">${statusBadge(r.status)}</td>
             </tr>`
           )
           .join("")}</tbody>

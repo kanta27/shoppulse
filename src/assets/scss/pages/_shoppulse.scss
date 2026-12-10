@@ -284,9 +284,37 @@ a { text-underline-offset: .2em; }
 .sp-user-name { color: $sp-ink; font-size: .9rem; }
 .dropdown-menu { border-radius: $sp-radius-sm; }
 
-// Dark mode primary is a light indigo, so its label needs dark ink for 4.5:1
+// Segment pills (Customers). Not order statuses: colours match the segment donut.
+.sp-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid $sp-line;
+  color: $sp-ink;
+  &::before { content: ""; width: .5rem; height: .5rem; border-radius: 2px; }
+  &.is-returning::before { background: var(--sp-primary); }
+  &.is-new::before { background: var(--sp-chart-4); }
+}
+
+// Total and status under the order ID when those columns are hidden (phones)
+.sp-cell-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
+  margin-top: .25rem;
+  font-size: .85rem;
+}
+
+// Dark mode primary is a light indigo, so its label needs dark ink for 4.5:1.
+// .btn.btn-primary to beat Mazer's own .btn.btn-primary { color: #fff }.
 @if $dark-mode {
-  .btn-primary {
+  .btn.btn-primary {
     --bs-btn-color: #11121F;
     --bs-btn-hover-color: #11121F;
     --bs-btn-active-color: #11121F;
@@ -618,6 +646,14 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
   .offcanvas-title { font-weight: 800; color: $sp-ink; }
   section + section { margin-top: 1.5rem; }
   h3 { font-size: .85rem; font-weight: 800; color: $text-muted; margin-bottom: .75rem; }
+}
+// The order's next action stays on screen below the scrolling body
+.sp-drawer__footer {
+  flex-shrink: 0;
+  padding: 1rem;
+  border-top: 1px solid $sp-line;
+  background: $card-bg;
+  &[hidden] { display: none; }
 }
 .sp-timeline {
   list-style: none;

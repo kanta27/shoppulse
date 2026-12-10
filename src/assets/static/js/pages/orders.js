@@ -57,14 +57,14 @@ function renderSummary() {
 function rowHtml(o) {
   const t = Date.parse(o.date)
   return `<tr class="sp-row-link" data-order-id="${esc(o.id)}" tabindex="0" aria-label="Open order ${esc(o.id)}">
-    <td data-content="${esc(o.id)}"><span class="sp-order-id">${esc(o.id)}</span></td>
-    <td data-content="${t}" class="text-nowrap">${formatDate(o.date, "D MMM YYYY")}<span class="d-block small sp-muted">${formatDate(o.date, "h:mm A")}</span></td>
+    <td data-content="${esc(o.id)}"><span class="sp-order-id">${esc(o.id)}</span><span class="sp-cell-meta d-md-none"><span class="fw-bold sp-ink">${formatINR(o.total, { compact: false })}</span>${statusBadge(o.status)}</span></td>
+    <td data-content="${t}" class="text-nowrap d-none d-md-table-cell">${formatDate(o.date, "D MMM YYYY")}<span class="d-block small sp-muted">${formatDate(o.date, "h:mm A")}</span></td>
     <td>${esc(o.customerName)}<span class="d-block small sp-muted d-md-none">${esc(o.city)}</span></td>
     <td class="d-none d-md-table-cell">${esc(o.city)}</td>
     <td class="d-none d-lg-table-cell" data-content="${o.itemCount}">${o.itemCount}</td>
-    <td class="text-end fw-bold sp-ink text-nowrap" data-content="${o.total}">${formatINR(o.total, { compact: false })}</td>
+    <td class="text-end fw-bold sp-ink text-nowrap d-none d-md-table-cell" data-content="${o.total}">${formatINR(o.total, { compact: false })}</td>
     <td class="d-none d-lg-table-cell">${esc(o.payment)}</td>
-    <td data-content="${esc(o.status)}">${statusBadge(o.status)}</td>
+    <td class="d-none d-md-table-cell" data-content="${esc(o.status)}">${statusBadge(o.status)}</td>
   </tr>`
 }
 
@@ -110,9 +110,9 @@ function renderTable() {
     `<table class="table sp-table table-hover" id="orders-dt">
         <caption class="visually-hidden">Orders. Select a row to see its details.</caption>
         <thead><tr>
-          <th scope="col">Order ID</th><th scope="col">Date</th><th scope="col">Customer</th>
+          <th scope="col">Order ID</th><th scope="col" class="d-none d-md-table-cell">Date</th><th scope="col">Customer</th>
           <th scope="col" class="d-none d-md-table-cell">City</th><th scope="col" class="d-none d-lg-table-cell">Items</th>
-          <th scope="col" class="text-end">Total</th><th scope="col" class="d-none d-lg-table-cell">Payment</th><th scope="col">Status</th>
+          <th scope="col" class="text-end d-none d-md-table-cell">Total</th><th scope="col" class="d-none d-lg-table-cell">Payment</th><th scope="col" class="d-none d-md-table-cell">Status</th>
         </tr></thead>
         <tbody>${filtered.map(rowHtml).join("")}</tbody>
       </table>`
@@ -200,9 +200,13 @@ function renderDrawer(o) {
       <h3 id="dr-status">Status</h3>
       ${timelineHtml(o)}
     </section>
-    ${action ? `<div class="d-grid mt-4"><button type="button" class="btn btn-primary fw-bold" data-advance="${action.to}"><i class="bi bi-${action.icon} me-1" aria-hidden="true"></i>${action.label}</button></div>` : ""}
   `
-  const button = $("#order-drawer-body [data-advance]")
+  const footer = $("#order-drawer-actions")
+  footer.hidden = !action
+  footer.innerHTML = action
+    ? `<button type="button" class="btn btn-primary fw-bold w-100" data-advance="${action.to}"><i class="bi bi-${action.icon} me-1" aria-hidden="true"></i>${action.label}</button>`
+    : ""
+  const button = $("#order-drawer-actions [data-advance]")
   if (button) {
     button.addEventListener("click", async () => {
       button.disabled = true
@@ -213,7 +217,7 @@ function renderDrawer(o) {
         toast(`${o.id} marked as ${STATUS[o.status].label.toLowerCase()}`, "success")
         renderDrawer(o)
         // keep focus inside the drawer so Escape and Tab keep working after the re-render
-        ;($("#order-drawer-body [data-advance]") || $("#order-drawer .btn-close")).focus()
+        ;($("#order-drawer-actions [data-advance]") || $("#order-drawer .btn-close")).focus()
         const page = table?.currentPage
         refresh()
         if (page && table && page > 1) table.page(Math.min(page, table.totalPages))
