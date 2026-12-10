@@ -570,7 +570,27 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
     object-fit: cover;
     background: $sp-surface-2;
   }
-  .sp-product__media { position: relative; }
+  .sp-product__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: $sp-surface-2;
+    overflow: hidden;
+    .sp-product__img { height: 100%; }
+    .sp-product__img.is-missing { visibility: hidden; }
+    &::after {
+      content: "\F1C7"; // bootstrap-icons box-seam, shown only when the photo is missing
+      font-family: "bootstrap-icons";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      color: $text-muted;
+      z-index: 0;
+    }
+    > * { position: relative; z-index: 1; }
+    > .sp-stock { position: absolute; }
+  }
   .sp-product__media .sp-stock { position: absolute; top: .75rem; left: .75rem; }
   .card-body { padding: 1rem 1.125rem 1.125rem; }
   h3 { font-size: 1rem; font-weight: 800; color: $sp-ink; margin: 0 0 .15rem; }
@@ -702,4 +722,12 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
   &.is-warning .bi { color: #FBBF24; }
   &.is-info .bi { color: #38BDF8; }
   .toast-close { color: #fff; opacity: .7; padding-left: .5rem; }
+}
+
+.sp-products--list .sp-list-only { display: inline-flex !important; }
+.dataTable-input { border-radius: $sp-radius-sm; min-width: 16rem; }
+.dataTable-pagination .page-item.active .page-link {
+  background: $primary;
+  border-color: $primary;
+  color: if($dark-mode, #11121F, #fff) !important;
 }

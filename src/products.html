@@ -1,0 +1,59 @@
+{% set title = 'Products' %}
+{% set filename = 'products.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div id="stock-alert" aria-live="polite"></div>
+
+    <article class="card">
+        <div class="card-body pt-4">
+            <form class="sp-filterbar mb-3" id="product-filters" role="search" aria-label="Filter products">
+                <div class="flex-grow-1" style="min-width:14rem;max-width:22rem">
+                    <label for="product-search" class="visually-hidden">Search products</label>
+                    <input type="search" class="form-control" id="product-search" placeholder="Search products" autocomplete="off">
+                </div>
+                <div>
+                    <label for="stock-filter" class="visually-hidden">Stock</label>
+                    <select class="form-select" id="stock-filter">
+                        <option value="all">Any stock</option>
+                        <option value="low">Low or out of stock</option>
+                        <option value="ok">In stock</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="product-sort" class="visually-hidden">Sort by</label>
+                    <select class="form-select" id="product-sort">
+                        <option value="sold">Best-selling</option>
+                        <option value="price-asc">Price: low to high</option>
+                        <option value="price-desc">Price: high to low</option>
+                        <option value="rating">Top rated</option>
+                        <option value="stock">Stock: lowest first</option>
+                    </select>
+                </div>
+                <div class="btn-group ms-auto" role="group" aria-label="Layout">
+                    <button type="button" class="btn btn-outline-secondary" data-view="grid" aria-pressed="true" aria-label="Grid view"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-outline-secondary" data-view="list" aria-pressed="false" aria-label="List view"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+                </div>
+            </form>
+            <div class="sp-pills mb-1" id="category-pills" role="group" aria-label="Category">
+                <span class="placeholder-glow"><span class="placeholder" style="width:22rem;height:2rem"></span></span>
+            </div>
+            <p class="small sp-muted mb-0 mt-2" id="product-count" aria-live="polite">&nbsp;</p>
+        </div>
+    </article>
+
+    <div id="product-grid" style="min-height:420px">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-3 placeholder-glow">
+            {% for i in range(0, 8) %}
+            <div class="col"><div class="card sp-product"><span class="placeholder sp-product__img d-block"></span><div class="card-body"><span class="placeholder col-8"></span><span class="placeholder col-5 mt-2"></span></div></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/static/js/pages/products.js"></script>
+{% endblock %}
