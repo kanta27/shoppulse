@@ -281,6 +281,18 @@ a { text-underline-offset: .2em; }
 .sp-user-name { color: $sp-ink; font-size: .9rem; }
 .dropdown-menu { border-radius: $sp-radius-sm; }
 
+// Dark mode primary is a light indigo, so its label needs dark ink for 4.5:1
+@if $dark-mode {
+  .btn-primary {
+    --bs-btn-color: #11121F;
+    --bs-btn-hover-color: #11121F;
+    --bs-btn-active-color: #11121F;
+    --bs-btn-disabled-color: #11121F;
+    color: #11121F;
+    &:hover, &:focus, &:active { color: #11121F; }
+  }
+}
+
 // ---------------------------------------------------------------- Cards & page furniture
 .card {
   border-radius: $sp-radius;
@@ -478,7 +490,22 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
 .datatable-wrapper, .dataTable-wrapper {
   .datatable-top, .dataTable-top { padding: 0 0 .75rem; }
   .datatable-bottom, .dataTable-bottom { padding: .75rem 0 0; }
-  .datatable-container, .dataTable-container { border-bottom: 0 !important; }
+  .datatable-container, .dataTable-container { border-bottom: 0 !important; overflow-x: auto; overflow-y: hidden; }
+  .dataTable-top, .dataTable-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    &::after { display: none; }
+    > div { float: none; }
+  }
+  .dataTable-dropdown { gap: .5rem; color: $text-muted; font-size: .875rem; label { margin: 0; } }
+  .dataTable-selector { width: auto; }
+  .dataTable-info { margin: 0; color: $text-muted; font-size: .875rem; }
+  .dataTable-pagination { margin: 0; ul { margin: 0; } }
+  .dataTable-pagination a { border-radius: $sp-radius-sm; }
+  .dataTable-sorter { color: inherit; }
   .datatable-sorter::before, .datatable-sorter::after, .dataTable-sorter::before, .dataTable-sorter::after { opacity: .35; }
 }
 

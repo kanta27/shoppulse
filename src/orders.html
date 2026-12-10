@@ -1,0 +1,78 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/extensions/simple-datatables/style.css">
+<link rel="stylesheet" href="assets/scss/pages/simple-datatables.scss">
+<link rel="stylesheet" href="assets/extensions/choices.js/public/assets/styles/choices.css">
+<link rel="stylesheet" href="assets/extensions/flatpickr/flatpickr.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <article class="card">
+        <div class="card-header">
+            <h2>All orders</h2>
+            <button type="button" class="btn btn-sm btn-primary fw-bold" id="export-csv" disabled>
+                <i class="bi bi-download me-1" aria-hidden="true"></i>Export CSV
+            </button>
+        </div>
+        <div class="card-body">
+            <form class="row g-2 align-items-end sp-filters mb-3" id="order-filters" role="search" aria-label="Filter orders">
+                <div class="col-12 col-md-4">
+                    <label class="form-label small fw-bold" for="order-search">Search</label>
+                    <input type="search" class="form-control" id="order-search" placeholder="Order ID, customer, city or payment" autocomplete="off">
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label small fw-bold" for="status-filter">Status</label>
+                    <select class="form-select" id="status-filter">
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="returned">Returned</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label small fw-bold" for="date-filter">Date range</label>
+                    <input type="text" class="form-control" id="date-filter" placeholder="Any date">
+                </div>
+                <div class="col-12 col-md-2 d-grid">
+                    <button type="reset" class="btn btn-outline-secondary" id="reset-filters">Reset</button>
+                </div>
+            </form>
+
+            <div class="sp-summary-strip mb-3 placeholder-glow" id="order-summary" aria-live="polite">
+                <span class="placeholder col-4"></span>
+            </div>
+
+            <div id="orders-table" style="min-height:420px">
+                <div class="placeholder-glow">
+                    {% for i in range(0, 10) %}<p class="mb-3"><span class="placeholder col-12" style="height:1.5rem"></span></p>{% endfor %}
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+
+<div class="offcanvas offcanvas-end sp-drawer" tabindex="-1" id="order-drawer" aria-labelledby="order-drawer-title">
+    <div class="offcanvas-header">
+        <div>
+            <h2 class="offcanvas-title h5 mb-0" id="order-drawer-title">Order</h2>
+            <span class="small sp-muted" id="order-drawer-sub"></span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close order details"></button>
+    </div>
+    <div class="offcanvas-body" id="order-drawer-body"></div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/simple-datatables/umd/simple-datatables.js"></script>
+<script src="assets/extensions/choices.js/public/assets/scripts/choices.js"></script>
+<script src="assets/extensions/flatpickr/flatpickr.min.js"></script>
+<script type="module" src="assets/static/js/pages/orders.js"></script>
+{% endblock %}

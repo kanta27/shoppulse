@@ -49,7 +49,7 @@ function renderKpi(key, o) {
       el,
       `<div class="sp-kpi__head">
          <span class="stats-icon ${meta.tone}"><i class="bi bi-${meta.icon}" aria-hidden="true"></i></span>
-         <h2 class="sp-kpi__label" title="${esc(meta.hint)}">${meta.label}</h2>
+         <h2 class="sp-kpi__label">${meta.label}<span class="visually-hidden"> (${esc(meta.hint)})</span></h2>
        </div>
        <p class="sp-kpi__value">${meta.format(k.value)}</p>
        <div class="sp-kpi__foot">
