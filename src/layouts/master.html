@@ -16,7 +16,7 @@
 
 <body>
     <script src="assets/static/js/initTheme.js"></script>
-    <a class="sp-skip-link" href="#main-content">Skip to content</a>
+    <a class="sp-skip-link" href="#page">Skip to content</a>
     <div id="app">
         <div id="sidebar">
             {% include "src/layouts/sidebar.html" %}
@@ -80,7 +80,7 @@
                     </div>
                 </div>
             </header>
-            <main id="main-content" tabindex="-1">
+            <main id="page" class="sp-page" tabindex="-1">
                 {% block content %}{% endblock %}
             </main>
             {% include '../partials/footer.html' %}
