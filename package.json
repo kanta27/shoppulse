@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "data": "node scripts/generate-data.mjs",
+    "api": "node scripts/prepare-api.mjs && json-server --watch .data/db.json --port 3001",
     "build": "vite build && npm run prettify",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
@@ -73,6 +74,7 @@
     "bestzip": "^2.2.1",
     "browser-sync": "^2.27.11",
     "browser-sync-webpack-plugin": "^2.3.0",
+    "json-server": "^0.17.4",
     "postcss": "^8.4.20",
     "prettier": "^3.0.3",
     "release-it": "^15.5.1",

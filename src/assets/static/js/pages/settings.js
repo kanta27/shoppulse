@@ -145,7 +145,7 @@ function renderLocalChanges() {
   const count = localChangeCount()
   const el = $("#local-changes")
   if (CONFIG.source === "api") {
-    el.textContent = "With the mock API, changes are written to db.json. Reset it by running npm run data."
+    el.textContent = "With the mock API, changes live on the server. Restart npm run api to start from the original data."
     $("#reset-data").disabled = count === 0
     return
   }
