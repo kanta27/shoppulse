@@ -58,7 +58,7 @@ export function fromNow(value, reference) {
  * @returns {{ratio: number|null, text: string, direction: "up"|"down"|"flat"}}
  */
 export function change(value, previous) {
-  if (!previous) return { ratio: null, text: "new", direction: "flat" }
+  if (!previous) return { ratio: null, text: "—", direction: "flat" }
   const ratio = (value - previous) / previous
   const direction = Math.abs(ratio) < 0.0005 ? "flat" : ratio > 0 ? "up" : "down"
   return { ratio, text: `${ratio > 0 ? "+" : ""}${(ratio * 100).toFixed(1)}%`, direction }

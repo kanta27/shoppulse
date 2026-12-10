@@ -101,6 +101,13 @@ function render() {
   renderAlert()
 
   const el = $("#product-grid")
+  if (!data.products.length) {
+    return showEmpty(el, {
+      icon: "box-seam",
+      title: "No products yet",
+      message: "Products from your catalogue will be listed here.",
+    })
+  }
   if (!list.length) {
     return showEmpty(el, {
       icon: "search",

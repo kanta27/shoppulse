@@ -85,6 +85,7 @@ function renderTable(d) {
   )
   const table = new window.simpleDatatables.DataTable("#customers-dt", {
     perPage: 10,
+    pagerDelta: window.matchMedia("(max-width: 575.98px)").matches ? 1 : 2,
     perPageSelect: [10, 25, 50],
     labels: { placeholder: "Search customers or cities", info: "Showing {start}–{end} of {rows} customers", noRows: "No customers match" },
   })

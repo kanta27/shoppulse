@@ -67,18 +67,27 @@ export function fill(el, html) {
 /**
  * Run a loader with the three states wired in:
  * skeleton before, render on success, error card with Retry on failure.
+ * When a page shows one error for a failed shared load, it marks the error with
+ * `handledByPage`; the other sections then show a quiet "Not loaded" line instead
+ * of repeating the same error card.
  * @param {HTMLElement} el
  * @param {() => Promise<void>} task  should render into el itself
+ * @param {{onRetry?: Function, page?: boolean}} [opts]  page: this section reports page-level errors
  */
-export async function withStates(el, task) {
+export async function withStates(el, task, { onRetry, page = false } = {}) {
   const run = async () => {
     showSkeleton(el)
     try {
       await task()
       done(el)
     } catch (error) {
+      if (error?.handledByPage && !page) {
+        done(el)
+        el.innerHTML = '<p class="sp-state is-quiet small mb-0">Not loaded</p>'
+        return
+      }
       console.error(error)
-      showError(el, run, error)
+      showError(el, onRetry || run, error)
     }
   }
   return run()

@@ -756,3 +756,66 @@ tr.sp-row-link:focus-visible { outline: 2px solid $primary; outline-offset: -2px
 }
 .sp-settings-form .form-group { margin-bottom: 1.1rem; }
 .sp-settings-form .invalid-feedback span { display: block; }
+// Small phones (360–399px) -----------------------------------------------
+.sp-topbar__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 399.98px) {
+  .sp-topbar { gap: .5rem; }
+  .sp-topbar__title { font-size: 1.125rem; }
+  .sp-topbar__actions { gap: 0; }
+  .sp-icon-btn { width: 2.375rem; height: 2.375rem; }
+}
+// Datatable pagers wrap instead of widening the page
+.dataTable-bottom { min-width: 0; }
+.dataTable-pagination { max-width: 100%; }
+.dataTable-pagination-list { flex-wrap: wrap; row-gap: .25rem; }
+.sp-state.is-quiet {
+  display: block;
+  padding: 1rem 0;
+  color: $text-muted;
+  text-align: center;
+}
+// Mazer fixes .bi at 1rem tall, which makes larger state icons overlap the title
+.sp-state > .bi { width: auto; height: auto; line-height: 1; }
+
+// A failed shared load is reported once, as a banner in the greeting slot
+#greeting { flex: 1 1 18rem; min-width: 0; }
+#greeting:has(.sp-state.is-error) { flex-basis: 100%; }
+#greeting .sp-state.is-error {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border: 1px solid rgba($danger, .35);
+  border-radius: $card-border-radius;
+  background: rgba($danger, .07);
+  > .bi { grid-row: span 2; color: $danger; }
+  .sp-state__title, .small { margin: 0; }
+  [data-retry] { grid-row: 1 / span 2; grid-column: 3; margin: 0 !important; }
+  @media (max-width: 575.98px) {
+    grid-template-columns: auto 1fr;
+    [data-retry] { grid-row: auto; grid-column: 2; justify-self: start; margin-top: .5rem !important; }
+  }
+}
+// Product thumbnails: a box icon sits underneath and shows if the image is missing
+span.sp-thumb:not(.placeholder) {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  color: $text-muted;
+  &::before { content: "\F1C7"; font-family: bootstrap-icons; font-size: 1.1rem; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+.sp-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}

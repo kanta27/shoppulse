@@ -53,9 +53,11 @@ function renderKpi(key, o) {
        </div>
        <p class="sp-kpi__value">${meta.format(k.value)}</p>
        <div class="sp-kpi__foot">
-         <span class="sp-delta ${good}"><i class="bi bi-${arrow}" aria-hidden="true"></i>${delta.text}</span>
-         <span class="sp-muted d-none d-sm-inline">vs ${meta.format(k.previous)}</span>
-         <span class="visually-hidden">${delta.direction === "up" ? "up" : delta.direction === "down" ? "down" : "unchanged"}, ${prevText}</span>
+         ${delta.ratio === null ? "" : `<span class="sp-delta ${good}"><i class="bi bi-${arrow}" aria-hidden="true"></i>${delta.text}</span>`}
+         ${delta.ratio === null
+           ? `<span class="sp-muted">No earlier data to compare</span>`
+           : `<span class="sp-muted d-none d-sm-inline">vs ${meta.format(k.previous)}</span>
+         <span class="visually-hidden">${delta.direction === "up" ? "up" : delta.direction === "down" ? "down" : "unchanged"}, ${prevText}</span>`}
        </div>
        <div class="sp-kpi__spark" aria-hidden="true"></div>`
     )
@@ -168,9 +170,9 @@ function renderTopProducts(o) {
       .map(
         (p, i) => `<li>
           <span class="sp-rank">${i + 1}</span>
-          <img class="sp-thumb" src="${esc(p.image)}" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'">
+          <span class="sp-thumb"><img src="${esc(p.image)}" alt="" width="44" height="44" loading="lazy" onerror="this.remove()"></span>
           <span class="flex-grow-1 min-w-0">
-            <span class="d-block fw-bold sp-ink text-truncate">${esc(p.name)}</span>
+            <span class="d-block fw-bold sp-ink sp-clamp-2" title="${esc(p.name)}">${esc(p.name)}</span>
             <span class="small sp-muted">${formatNumber(p.units)} sold · ${esc(p.categoryName)}</span>
             <span class="sp-bar mt-1" aria-hidden="true"><span style="width:${Math.max(6, (p.revenue / max) * 100)}%"></span></span>
           </span>
@@ -237,10 +239,12 @@ async function load() {
   return current
 }
 
-/** Each card gets its own skeleton Ã¢â€ ’ content / empty / error cycle. */
+/**
+ * Each card gets its own skeleton -> content / empty / error cycle. If the shared load
+ * fails, the greeting slot shows one page-level error and the cards stay quiet.
+ */
 function renderAll() {
   const sections = [
-    ["#greeting", renderGreeting],
     ["#trend-card", renderTrend],
     ["#attention-card", renderAttention],
     ["#category-card", renderCategories],
@@ -249,7 +253,9 @@ function renderAll() {
     ["#recent-orders", renderRecentOrders],
   ]
   const shared = load()
-  shared.catch(() => {}) // each section reports the error itself
+  shared.catch((error) => { error.handledByPage = true })
+
+  withStates($("#greeting"), async () => renderGreeting(await shared), { page: true, onRetry: renderAll })
   for (const [sel, render] of sections) {
     let first = true
     withStates($(sel), async () => {

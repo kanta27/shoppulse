@@ -86,6 +86,13 @@ function renderTable() {
     table.destroy()
     table = null
   }
+  if (!all.orders.length) {
+    return showEmpty(el, {
+      icon: "receipt",
+      title: "No orders yet",
+      message: "Orders appear here as soon as customers check out.",
+    })
+  }
   if (!filtered.length) {
     return showEmpty(el, {
       icon: "funnel",
@@ -110,6 +117,7 @@ function renderTable() {
   table = new window.simpleDatatables.DataTable("#orders-dt", {
     searchable: false,
     perPage: 15,
+    pagerDelta: window.matchMedia("(max-width: 575.98px)").matches ? 1 : 2,
     perPageSelect: [15, 30, 50, 100],
     labels: { info: "Showing {start}–{end} of {rows} orders", noRows: "No orders" },
     columns: [{ select: 1, sort: "desc" }],
@@ -165,7 +173,7 @@ function renderDrawer(o) {
         .map((it) => {
           const p = all.products[it.productId]
           return `<li>
-            <img class="sp-thumb" src="${esc(p?.image)}" alt="" width="44" height="44" onerror="this.style.visibility='hidden'">
+            <span class="sp-thumb"><img src="${esc(p?.image)}" alt="" width="44" height="44" onerror="this.remove()"></span>
             <span class="flex-grow-1 min-w-0"><span class="d-block fw-bold sp-ink text-truncate">${esc(p?.name ?? it.productId)}</span>
               <span class="small sp-muted">${it.qty} × ${formatINR(it.price, { compact: false })}</span></span>
             <span class="fw-bold sp-ink">${formatINR(it.qty * it.price, { compact: false })}</span>
@@ -283,6 +291,11 @@ function initControls() {
       altInput: true,
       altFormat: "j M Y",
       maxDate: formatDate(all.end, "YYYY-MM-DD"),
+      // flatpickr shows a separate "alt" input; move the label to the field people actually use
+      onReady: (_dates, _str, fp) => {
+        fp.altInput.id = "date-filter-display"
+        document.querySelector('label[for="date-filter"]').htmlFor = "date-filter-display"
+      },
       onChange: (dates) => {
         if (dates.length === 1) return
         state.from = dates[0] ? dates[0].getTime() : null
@@ -312,7 +325,16 @@ function initControls() {
     }
   })
   $("#order-drawer").addEventListener("hidden.bs.offcanvas", () => {
-    if (lastRow && document.body.contains(lastRow)) lastRow.focus()
+    // Return focus to the order's row. A status change re-renders the table, so look the row
+    // up again by id; if the order left the current filter, fall back to the table itself.
+    if (!lastRow) return
+    const id = lastRow.dataset.orderId
+    const row = document.body.contains(lastRow)
+      ? lastRow
+      : document.querySelector(`#orders-dt tr[data-order-id="${CSS.escape(id)}"]`)
+    const target = row || document.querySelector("#orders-dt tbody tr.sp-row-link") || $("#orders-table")
+    if (target === $("#orders-table")) target.setAttribute("tabindex", "-1")
+    target.focus()
   })
 }
 
